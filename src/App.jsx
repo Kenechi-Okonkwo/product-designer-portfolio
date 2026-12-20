@@ -1,55 +1,30 @@
-// Import React — needed for JSX to work
+// App.jsx — Warm cream, minimal, editorial portfolio layout
+
 import React from 'react'
 
-// Import all section components that make up the portfolio page
-import Navbar      from './components/Navbar'
-import About       from './components/About'
-import Stats       from './components/Stats'
-import Projects    from './components/Projects'
-import Skills      from './components/Skills'
-import Experience  from './components/Experience'
-import Interests   from './components/Interests'
-import Contact     from './components/Contact'
-import Footer      from './components/Footer'
+import Navbar     from './components/Navbar'
+import Hero       from './components/Hero'
+import Projects   from './components/Projects'
+import Skills     from './components/Skills'
+import Experience from './components/Experience'
+import Interests  from './components/Interests'
+import Contact    from './components/Contact'
 
-// App is the root component — it composes all sections in reading order
 function App() {
   return (
-    // Outer wrapper div — sets the base background and constrains overflow
-    <div className="bg-bg text-white overflow-x-hidden">
-
-      {/* Fixed navigation bar — always visible at the top of the viewport */}
+    <div className="bg-[#F5F0E8] text-[#1A1410] overflow-x-hidden">
       <Navbar />
 
-      {/* ── MAIN CONTENT ── rendered as a semantic main landmark */}
       <main>
-        {/* About me — bio and personal background */}
-        <About />
-
-        {/* Stats row — experience, projects, and commitment numbers */}
-        <Stats />
-
-        {/* Projects grid — featured work with hover details */}
+        <Hero />
         <Projects />
-
-        {/* Skills — design tools, frontend, and process expertise */}
         <Skills />
-
-        {/* Experience — professional timeline */}
         <Experience />
-
-        {/* Interests & hobbies — personal dimension */}
         <Interests />
-
-        {/* Contact form + social links */}
         <Contact />
       </main>
-
-      {/* Site footer — copyright and back-to-top */}
-      <Footer />
     </div>
   )
 }
 
-// Export App so main.jsx can import and render it
 export default App

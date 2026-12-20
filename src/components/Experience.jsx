@@ -73,64 +73,46 @@ function ExperienceRow({ item, index, inView }) {
   const [open, setOpen] = useState(index === 0)
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.5, delay: index * 0.08 }}
-      className="border-b border-border"
-    >
-      {/* Clickable header row */}
-      <button
-        onClick={() => setOpen(!open)}
-        className="w-full flex items-center gap-6 py-6 text-left group"
-      >
-        {/* Current role pulse dot */}
-        {item.type === 'current' && (
-          <span className="w-2 h-2 rounded-full bg-accent animate-pulse shrink-0" />
-        )}
-        {item.type !== 'current' && (
-          <span className="w-2 h-2 rounded-full bg-border shrink-0" />
-        )}
+    <motion.div initial={{ opacity: 0, y: 20 }} animate={inView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 0.5, delay: index * 0.08 }}
+                className="border-b border-[#DDD6CA]">
 
-        {/* Role + company */}
+      <button onClick={() => setOpen(!open)}
+              className="w-full flex items-center gap-6 py-6 text-left group">
+        <span className={`w-2 h-2 rounded-full shrink-0
+          ${item.type === 'current' ? 'bg-emerald-500 animate-pulse' : 'bg-[#DDD6CA]'}`} />
+
         <div className="flex-1 min-w-0">
-          <h3 className="font-display font-bold text-base md:text-lg text-white
-                         group-hover:text-accent transition-colors duration-200">
+          <h3 className="font-display font-bold text-base md:text-lg text-[#1A1410]
+                         group-hover:opacity-70 transition-opacity duration-200">
             {item.role}
           </h3>
-          <p className="text-accent text-sm font-medium mt-0.5">{item.company}
-            <span className="text-muted font-normal"> · {item.location}</span>
+          <p className="text-[#8C7B6B] text-sm mt-0.5">
+            {item.company}
+            <span className="text-[#C4B9AC]"> · {item.location}</span>
           </p>
         </div>
 
-        {/* Period — hidden on mobile, shown on desktop */}
-        <span className="text-muted text-sm shrink-0 hidden md:block">{item.period}</span>
+        <span className="text-[#8C7B6B] text-sm shrink-0 hidden md:block">{item.period}</span>
 
-        {/* Toggle icon */}
-        <span className="w-8 h-8 rounded-full border border-border flex items-center justify-center
-                         text-muted group-hover:border-accent/40 group-hover:text-accent
+        <span className="w-8 h-8 rounded-full border border-[#DDD6CA] flex items-center justify-center
+                         text-[#8C7B6B] group-hover:border-[#1A1410] group-hover:text-[#1A1410]
                          transition-all duration-200 shrink-0">
           {open ? <HiMinus size={14} /> : <HiPlus size={14} />}
         </span>
       </button>
 
-      {/* Period on mobile */}
-      <p className="text-muted text-xs md:hidden -mt-3 mb-3 pl-8">{item.period}</p>
+      <p className="text-[#8C7B6B] text-xs md:hidden -mt-3 mb-3 pl-8">{item.period}</p>
 
-      {/* Expandable bullets */}
       <AnimatePresence initial={false}>
         {open && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3, ease: 'easeOut' }}
-            className="overflow-hidden"
-          >
+          <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3, ease: 'easeOut' }}
+                      className="overflow-hidden">
             <ul className="pb-8 pl-8 space-y-3">
-              {item.bullets.map((bullet) => (
-                <li key={bullet} className="flex items-start gap-3 text-sm text-muted">
-                  <span className="text-accent mt-1 shrink-0">—</span>
+              {item.bullets.map(bullet => (
+                <li key={bullet} className="flex items-start gap-3 text-sm text-[#8C7B6B]">
+                  <span className="text-[#C4B9AC] mt-1 shrink-0">—</span>
                   {bullet}
                 </li>
               ))}
@@ -147,19 +129,20 @@ function Experience() {
   const inView = useInView(ref, { once: true, margin: '-80px' })
 
   return (
-    <section id="experience" ref={ref} className="section-padding">
-      <div className="max-w-7xl mx-auto">
+    <section id="experience" ref={ref} className="py-24 px-6 md:px-12 lg:px-24 border-t border-[#DDD6CA]">
+      <div className="max-w-6xl mx-auto">
 
         <motion.div initial={{ opacity: 0, y: 30 }} animate={inView ? { opacity: 1, y: 0 } : {}}
                     transition={{ duration: 0.6 }} className="mb-14">
-          <span className="text-accent text-sm font-semibold uppercase tracking-widest">Journey</span>
-          <span className="accent-line" />
-          <h2 className="section-heading">
-            Work <span className="gradient-text">Experience.</span>
+          <span className="text-[#8C7B6B] text-xs font-semibold uppercase tracking-widest mb-4 block">
+            Journey
+          </span>
+          <h2 className="font-display font-bold text-3xl md:text-4xl text-[#1A1410]">
+            Work Experience.
           </h2>
         </motion.div>
 
-        <div className="border-t border-border">
+        <div className="border-t border-[#DDD6CA]">
           {timeline.map((item, i) => (
             <ExperienceRow key={item.id} item={item} index={i} inView={inView} />
           ))}

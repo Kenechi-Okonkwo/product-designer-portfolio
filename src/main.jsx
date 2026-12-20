@@ -4,14 +4,8 @@ import React from 'react'
 // Import ReactDOM's createRoot — the modern API for mounting React apps (React 18+)
 import ReactDOM from 'react-dom/client'
 
-// ── VERSION SWITCHER ────────────────────────────────────────────────────────
-// Uncomment ONE of the lines below to switch between design iterations.
-// Save the file — Vite hot-reloads instantly.
-
-// import App from './AppV1.jsx'   // V1 — Purple dark, card-based grid (original)
-import App from './AppV2.jsx'      // V2 — Warm cream, minimal, editorial (ACTIVE)
-// import App from './AppV3.jsx'   // V3 — Editorial Amber, flat lines, numbered list
-// ─────────────────────────────────────────────────────────────────────────────
+// Import root App component
+import App from './App.jsx'
 
 // Import global styles (Tailwind directives + custom CSS variables)
 import './index.css'

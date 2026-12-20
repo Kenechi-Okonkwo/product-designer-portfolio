@@ -9,4 +9,10 @@ export default defineConfig({
   plugins: [react()],
   // Required for GitHub Pages — sets the asset base path to the repo name
   base: '/product-designer-portfolio/',
+  // Dev server config — bind dual-stack (IPv4 + IPv6) so localhost & 127.0.0.1 both work
+  server: {
+    host: '::',
+    port: 5173,
+    open: true,
+  },
 })
