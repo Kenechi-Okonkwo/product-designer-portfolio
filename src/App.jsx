@@ -1,28 +1,64 @@
-// App.jsx — Warm cream, minimal, editorial portfolio layout
+import React, { useState } from 'react'
+import { AnimatePresence } from 'framer-motion'
 
-import React from 'react'
-
-import Navbar     from './components/Navbar'
-import Hero       from './components/Hero'
-import Projects   from './components/Projects'
-import Skills     from './components/Skills'
-import Experience from './components/Experience'
-import Interests  from './components/Interests'
-import Contact    from './components/Contact'
+import Sidebar from './components/Sidebar'
+import WorkGrid from './components/WorkGrid'
+import ExperienceView from './components/ExperienceView'
+import AboutView from './components/AboutView'
+import CaseStudyModal from './components/CaseStudyModal'
+import ResumeModal from './components/ResumeModal'
 
 function App() {
-  return (
-    <div className="bg-[#F5F0E8] text-[#1A1410] overflow-x-hidden">
-      <Navbar />
+  const [activeTab, setActiveTab] = useState('work')
+  const [selectedProject, setSelectedProject] = useState(null)
+  const [resumeOpen, setResumeOpen] = useState(false)
 
-      <main>
-        <Hero />
-        <Projects />
-        <Skills />
-        <Experience />
-        <Interests />
-        <Contact />
-      </main>
+  const handleTabChange = tab => {
+    setActiveTab(tab)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  return (
+    <div className="min-h-screen bg-white text-[#111111]">
+      <div className="max-w-[1484px] mx-auto px-4 sm:px-5 lg:px-6 xl:px-7 py-4 lg:py-8">
+        <div className="lg:flex lg:items-start lg:gap-6">
+          <Sidebar
+            activeTab={activeTab}
+            onTabChange={handleTabChange}
+            onOpenResume={() => setResumeOpen(true)}
+          />
+
+          <main className="flex-1 min-w-0 pb-10">
+            {activeTab === 'work' && (
+              <WorkGrid
+                onSelectProject={setSelectedProject}
+                onOpenResume={() => setResumeOpen(true)}
+              />
+            )}
+            {activeTab === 'experience' && (
+              <ExperienceView onOpenResume={() => setResumeOpen(true)} />
+            )}
+            {activeTab === 'about' && (
+              <AboutView onOpenResume={() => setResumeOpen(true)} />
+            )}
+          </main>
+        </div>
+      </div>
+
+      <AnimatePresence>
+        {selectedProject && (
+          <CaseStudyModal
+            project={selectedProject}
+            onClose={() => setSelectedProject(null)}
+          />
+        )}
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {resumeOpen && (
+          <ResumeModal onClose={() => setResumeOpen(false)} />
+        )}
+      </AnimatePresence>
     </div>
   )
 }

@@ -1,0 +1,221 @@
+import React, { useEffect } from 'react'
+import { motion } from 'framer-motion'
+import { HiXMark } from 'react-icons/hi2'
+
+function CaseStudyModal({ project, onClose }) {
+  useEffect(() => {
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [])
+
+  useEffect(() => {
+    const handleKey = e => {
+      if (e.key === 'Escape') onClose()
+    }
+    window.addEventListener('keydown', handleKey)
+    return () => window.removeEventListener('keydown', handleKey)
+  }, [onClose])
+
+  return (
+    <motion.div
+      key="case-study-backdrop"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.22 }}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-0 sm:p-4 lg:p-6"
+      onClick={onClose}
+    >
+      <motion.div
+        role="dialog"
+        aria-modal="true"
+        aria-label={`${project.name} case study`}
+        initial={{ opacity: 0, y: 28, scale: 0.985 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        exit={{ opacity: 0, y: 20, scale: 0.985 }}
+        transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+        onClick={e => e.stopPropagation()}
+        className="relative w-full max-w-[1120px] h-full sm:h-[92vh] bg-white sm:rounded-[24px] overflow-hidden flex flex-col shadow-2xl border border-[#EAEAEA]"
+      >
+        {/* Sticky top header */}
+        <div className="flex items-center justify-between gap-4 px-5 sm:px-8 py-4 bg-white/95 backdrop-blur-md border-b border-[#EAEAEA] shrink-0">
+          <div className="flex items-center gap-3 min-w-0">
+            <span
+              className="w-3 h-3 rounded-full shrink-0"
+              style={{ backgroundColor: project.cardBg }}
+            />
+            <div className="min-w-0">
+              <h2 className="text-[16px] font-semibold text-[#111111] truncate">{project.name}</h2>
+              <p className="text-[13px] text-[#6E6E6E] truncate">{project.tagline}</p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close case study"
+            className="w-9 h-9 rounded-full border border-[#EAEAEA] hover:border-[#111111] text-[#666666] hover:text-[#111111] flex items-center justify-center transition-colors shrink-0"
+          >
+            <HiXMark size={18} />
+          </button>
+        </div>
+
+        {/* Scrollable body */}
+        <div className="overflow-y-auto flex-1 px-5 sm:px-8 lg:px-12 py-8 sm:py-10">
+          {/* Editorial Hero Banner matching the Bento card color */}
+          <div
+            style={{ backgroundColor: project.cardBg }}
+            className="rounded-[20px] p-7 sm:p-10 text-white mb-10"
+          >
+            <div className="flex flex-wrap gap-2 mb-4">
+              {project.tags.map(tag => (
+                <span
+                  key={tag}
+                  className="px-2.5 py-1 rounded-[6px] bg-white/15 text-[11px] font-semibold tracking-[0.06em] uppercase"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+
+            <h1 className="text-[26px] sm:text-[34px] font-semibold leading-[1.2] tracking-[-0.025em] max-w-2xl mb-1.5">
+              {project.name}
+            </h1>
+            <p className="text-[14px] sm:text-[15px] font-medium text-white/90 max-w-2xl mb-4">
+              {project.tagline}
+            </p>
+            <p className="text-[15px] sm:text-[16px] text-white/80 max-w-2xl leading-relaxed mb-6">
+              {project.description}
+            </p>
+
+            <div className="flex flex-wrap gap-2">
+              {project.tech.map(item => (
+                <span
+                  key={item}
+                  className="px-3 py-1 rounded-full bg-black/20 text-white/90 text-[12.5px] font-medium"
+                >
+                  {item}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          {/* Long-form narrative case study (Pluritongues) */}
+          {project.headline && (
+            <article className="space-y-12 max-w-[900px] mx-auto">
+              <div className="max-w-[740px] mx-auto text-center">
+                <h2 className="text-[26px] sm:text-[36px] font-semibold tracking-[-0.025em] leading-[1.18] text-[#111111] whitespace-pre-line mb-6">
+                  {project.headline}
+                </h2>
+                {project.subtext && (
+                  <p className="text-[15.5px] sm:text-[16.5px] leading-[1.75] text-[#555555]">
+                    {project.subtext}
+                  </p>
+                )}
+              </div>
+
+              {project.headlineImages && project.headlineImages.length > 0 && (
+                <div className="flex flex-wrap justify-center gap-5">
+                  {project.headlineImages.map((src, i) => (
+                    <img
+                      key={i}
+                      src={import.meta.env.BASE_URL + src}
+                      alt={`${project.name} visual ${i + 1}`}
+                      className="w-[230px] h-[230px] sm:w-[300px] sm:h-[300px] object-cover rounded-[18px] border border-[#EAEAEA]"
+                      loading="lazy"
+                    />
+                  ))}
+                </div>
+              )}
+
+              {project.overviewTitle && (
+                <section className="max-w-[740px] mx-auto">
+                  <h3 className="text-[22px] sm:text-[26px] font-semibold tracking-[-0.02em] text-[#111111] mb-4">
+                    {project.overviewTitle}
+                  </h3>
+                  <p className="text-[15.5px] leading-[1.78] text-[#555555] whitespace-pre-line">
+                    {project.overviewText}
+                  </p>
+                </section>
+              )}
+
+              {project.goalsTitle && (
+                <section className="max-w-[740px] mx-auto">
+                  <h3 className="text-[22px] sm:text-[26px] font-semibold tracking-[-0.02em] text-[#111111] mb-4">
+                    {project.goalsTitle}
+                  </h3>
+                  <p className="text-[15.5px] leading-[1.78] text-[#555555] whitespace-pre-line">
+                    {project.goalsText}
+                  </p>
+                </section>
+              )}
+
+              {project.appOverviewTitle && (
+                <section className="space-y-8">
+                  <div className="max-w-[740px] mx-auto">
+                    <h3 className="text-[22px] sm:text-[26px] font-semibold tracking-[-0.02em] text-[#111111] mb-4">
+                      {project.appOverviewTitle}
+                    </h3>
+                    <p className="text-[15.5px] leading-[1.78] text-[#555555] whitespace-pre-line">
+                      {project.appOverviewText}
+                    </p>
+                  </div>
+
+                  {/* Pluritongues 3-screen mobile UI showcase */}
+                  <div
+                    className="w-full rounded-[20px] flex flex-col md:flex-row items-center justify-center gap-8 md:gap-6 px-6 py-10 sm:py-14"
+                    style={{ backgroundColor: '#127FBE' }}
+                  >
+                    {['Home Screen One.png', 'Home Screen Two.png', 'Home Screen Three.png'].map((name, i) => (
+                      <img
+                        key={i}
+                        src={import.meta.env.BASE_URL + `assets/img/PT/${name}`}
+                        alt={`Pluritongues ${name.replace('.png', '')}`}
+                        className="object-contain w-4/5 max-w-[260px] md:w-[28%] h-auto drop-shadow-[0_18px_34px_rgba(0,0,0,0.28)]"
+                        loading="lazy"
+                      />
+                    ))}
+                  </div>
+                </section>
+              )}
+
+              {project.competitorsTitle && (
+                <section className="max-w-[740px] mx-auto pb-4">
+                  <h3 className="text-[22px] sm:text-[26px] font-semibold tracking-[-0.02em] text-[#111111] mb-4">
+                    {project.competitorsTitle}
+                  </h3>
+                  <p className="text-[15.5px] leading-[1.78] text-[#555555] whitespace-pre-line">
+                    {project.competitorsText}
+                  </p>
+                </section>
+              )}
+            </article>
+          )}
+
+          {/* Visual gallery slides (Vanta Business, Evently, TripMatch, UI Showcase) */}
+          {project.images && project.images.length > 0 && (
+            <div className="space-y-6">
+              {project.images.map((src, i) => (
+                <figure
+                  key={i}
+                  className="rounded-[18px] overflow-hidden border border-[#EAEAEA] bg-[#F7F7F7]"
+                >
+                  <img
+                    src={import.meta.env.BASE_URL + src}
+                    alt={`${project.name} screen ${i + 1}`}
+                    className="w-full h-auto block object-contain"
+                    loading="lazy"
+                  />
+                </figure>
+              ))}
+            </div>
+          )}
+        </div>
+      </motion.div>
+    </motion.div>
+  )
+}
+
+export default CaseStudyModal
