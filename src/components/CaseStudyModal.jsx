@@ -25,7 +25,7 @@ function CaseStudyModal({ project, onClose }) {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.22 }}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-0 sm:p-4 lg:p-6"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-0 sm:p-2 lg:p-3"
       onClick={onClose}
     >
       <motion.div
@@ -37,7 +37,7 @@ function CaseStudyModal({ project, onClose }) {
         exit={{ opacity: 0, y: 20, scale: 0.985 }}
         transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
         onClick={e => e.stopPropagation()}
-        className="relative w-full max-w-[1120px] h-full sm:h-[92vh] bg-white sm:rounded-[24px] overflow-hidden flex flex-col shadow-2xl border border-[#EAEAEA]"
+        className="relative w-full sm:w-[96vw] max-w-[1520px] h-full sm:h-[96vh] bg-white sm:rounded-[20px] overflow-hidden flex flex-col shadow-2xl border border-[#EAEAEA]"
       >
         {/* Sticky top header */}
         <div className="flex items-center justify-between gap-4 px-5 sm:px-8 py-4 bg-white/95 backdrop-blur-md border-b border-[#EAEAEA] shrink-0">
@@ -63,11 +63,11 @@ function CaseStudyModal({ project, onClose }) {
         </div>
 
         {/* Scrollable body */}
-        <div className="overflow-y-auto flex-1 px-5 sm:px-8 lg:px-12 py-8 sm:py-10">
+        <div className="overflow-y-auto flex-1 px-5 sm:px-8 lg:px-12 xl:px-16 py-6 sm:py-9">
           {/* Editorial Hero Banner matching the Bento card color */}
           <div
             style={{ backgroundColor: project.cardBg }}
-            className="rounded-[20px] p-7 sm:p-10 text-white mb-10"
+            className="rounded-[20px] p-7 sm:p-10 lg:p-12 text-white mb-10"
           >
             <div className="flex flex-wrap gap-2 mb-4">
               {project.tags.map(tag => (
@@ -80,13 +80,13 @@ function CaseStudyModal({ project, onClose }) {
               ))}
             </div>
 
-            <h1 className="text-[26px] sm:text-[34px] font-semibold leading-[1.2] tracking-[-0.025em] max-w-2xl mb-1.5">
+            <h1 className="text-[26px] sm:text-[34px] lg:text-[38px] font-semibold leading-[1.2] tracking-[-0.025em] max-w-3xl mb-1.5">
               {project.name}
             </h1>
-            <p className="text-[14px] sm:text-[15px] font-medium text-white/90 max-w-2xl mb-4">
+            <p className="text-[14px] sm:text-[15.5px] font-medium text-white/90 max-w-3xl mb-4">
               {project.tagline}
             </p>
-            <p className="text-[15px] sm:text-[16px] text-white/80 max-w-2xl leading-relaxed mb-6">
+            <p className="text-[15px] sm:text-[16.5px] text-white/80 max-w-3xl leading-relaxed mb-6">
               {project.description}
             </p>
 
@@ -104,8 +104,8 @@ function CaseStudyModal({ project, onClose }) {
 
           {/* Long-form narrative case study (Pluritongues) */}
           {project.headline && (
-            <article className="space-y-12 max-w-[900px] mx-auto">
-              <div className="max-w-[740px] mx-auto text-center">
+            <article className="space-y-12 max-w-[1200px] mx-auto">
+              <div className="max-w-[820px] mx-auto text-center">
                 <h2 className="text-[26px] sm:text-[36px] font-semibold tracking-[-0.025em] leading-[1.18] text-[#111111] whitespace-pre-line mb-6">
                   {project.headline}
                 </h2>
@@ -117,13 +117,13 @@ function CaseStudyModal({ project, onClose }) {
               </div>
 
               {project.headlineImages && project.headlineImages.length > 0 && (
-                <div className="flex flex-wrap justify-center gap-5">
+                <div className="flex flex-wrap justify-center gap-6">
                   {project.headlineImages.map((src, i) => (
                     <img
                       key={i}
                       src={import.meta.env.BASE_URL + src}
                       alt={`${project.name} visual ${i + 1}`}
-                      className="w-[230px] h-[230px] sm:w-[300px] sm:h-[300px] object-cover rounded-[18px] border border-[#EAEAEA]"
+                      className="w-[240px] h-[240px] sm:w-[340px] sm:h-[340px] object-cover rounded-[18px] border border-[#EAEAEA]"
                       loading="lazy"
                     />
                   ))}
@@ -131,7 +131,7 @@ function CaseStudyModal({ project, onClose }) {
               )}
 
               {project.overviewTitle && (
-                <section className="max-w-[740px] mx-auto">
+                <section className="max-w-[820px] mx-auto">
                   <h3 className="text-[22px] sm:text-[26px] font-semibold tracking-[-0.02em] text-[#111111] mb-4">
                     {project.overviewTitle}
                   </h3>
@@ -142,7 +142,7 @@ function CaseStudyModal({ project, onClose }) {
               )}
 
               {project.goalsTitle && (
-                <section className="max-w-[740px] mx-auto">
+                <section className="max-w-[820px] mx-auto">
                   <h3 className="text-[22px] sm:text-[26px] font-semibold tracking-[-0.02em] text-[#111111] mb-4">
                     {project.goalsTitle}
                   </h3>
@@ -154,7 +154,7 @@ function CaseStudyModal({ project, onClose }) {
 
               {project.appOverviewTitle && (
                 <section className="space-y-8">
-                  <div className="max-w-[740px] mx-auto">
+                  <div className="max-w-[820px] mx-auto">
                     <h3 className="text-[22px] sm:text-[26px] font-semibold tracking-[-0.02em] text-[#111111] mb-4">
                       {project.appOverviewTitle}
                     </h3>
@@ -165,7 +165,7 @@ function CaseStudyModal({ project, onClose }) {
 
                   {/* Pluritongues 3-screen mobile UI showcase */}
                   <div
-                    className="w-full rounded-[20px] flex flex-col md:flex-row items-center justify-center gap-8 md:gap-6 px-6 py-10 sm:py-14"
+                    className="w-full rounded-[20px] flex flex-col md:flex-row items-center justify-center gap-8 md:gap-8 px-6 py-10 sm:py-16"
                     style={{ backgroundColor: '#127FBE' }}
                   >
                     {['Home Screen One.png', 'Home Screen Two.png', 'Home Screen Three.png'].map((name, i) => (
@@ -173,7 +173,7 @@ function CaseStudyModal({ project, onClose }) {
                         key={i}
                         src={import.meta.env.BASE_URL + `assets/img/PT/${name}`}
                         alt={`Pluritongues ${name.replace('.png', '')}`}
-                        className="object-contain w-4/5 max-w-[260px] md:w-[28%] h-auto drop-shadow-[0_18px_34px_rgba(0,0,0,0.28)]"
+                        className="object-contain w-4/5 max-w-[280px] md:w-[28%] h-auto drop-shadow-[0_18px_34px_rgba(0,0,0,0.28)]"
                         loading="lazy"
                       />
                     ))}
@@ -182,7 +182,7 @@ function CaseStudyModal({ project, onClose }) {
               )}
 
               {project.competitorsTitle && (
-                <section className="max-w-[740px] mx-auto pb-4">
+                <section className="max-w-[820px] mx-auto pb-4">
                   <h3 className="text-[22px] sm:text-[26px] font-semibold tracking-[-0.02em] text-[#111111] mb-4">
                     {project.competitorsTitle}
                   </h3>
