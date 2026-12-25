@@ -88,7 +88,7 @@ function ResumeModal({ onClose }) {
                   {profile.email}
                 </a>
                 <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-[#111111] underline-offset-2 hover:underline">
-                  linkedin.com/in/kene-okonkwo
+                  linkedin.com/in/kenechi-okonkwo-36b05a195
                 </a>
                 <a href={profile.links.behance} target="_blank" rel="noopener noreferrer" className="hover:text-[#111111] underline-offset-2 hover:underline">
                   behance.net/keneokonkwo
