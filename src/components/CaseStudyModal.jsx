@@ -194,18 +194,26 @@ function CaseStudyModal({ project, onClose }) {
             </article>
           )}
 
-          {/* Visual gallery slides (Vanta Business, Evently, TripMatch, UI Showcase) */}
+          {/* Visual gallery slides (Pulito, Vanta Business, Evently, TripMatch, UI Showcase) */}
           {project.images && project.images.length > 0 && (
             <div className="space-y-6">
               {project.images.map((src, i) => (
                 <figure
                   key={i}
-                  className="rounded-[18px] overflow-hidden border border-[#EAEAEA] bg-[#F7F7F7]"
+                  className={
+                    project.galleryStyle === 'phone'
+                      ? 'rounded-[18px] overflow-hidden border border-[#EAEAEA] bg-[#F7F7F7] flex items-center justify-center py-10 sm:py-14 px-6'
+                      : 'rounded-[18px] overflow-hidden border border-[#EAEAEA] bg-[#F7F7F7]'
+                  }
                 >
                   <img
                     src={import.meta.env.BASE_URL + src}
                     alt={`${project.name} screen ${i + 1}`}
-                    className="w-full h-auto block object-contain"
+                    className={
+                      project.galleryStyle === 'phone'
+                        ? 'max-h-[76vh] w-auto block object-contain drop-shadow-[0_20px_40px_rgba(0,0,0,0.18)]'
+                        : 'w-full h-auto block object-contain'
+                    }
                     loading="lazy"
                   />
                 </figure>
