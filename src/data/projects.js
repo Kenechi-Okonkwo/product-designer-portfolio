@@ -54,7 +54,10 @@ export const projects = [
     category: 'design',
     tech: ['Product Design', 'Figma', 'User Research', 'Prototyping'],
     image: 'assets/img/Pulito/Pulito.png',
-    images: ['assets/img/Pulito/Pulito.png'],
+    images: [
+      'assets/img/Pulito/Pulito.png',
+      'assets/img/Pulito/Pulito-Search.png',
+    ],
     galleryStyle: 'phone',
   },
   {

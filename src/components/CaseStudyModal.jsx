@@ -211,11 +211,26 @@ function CaseStudyModal({ project, onClose }) {
                     </p>
                   </div>
 
-                  {/* Second matching Pluritongues blue showcase frame */}
+                  {/* Second matching Pluritongues blue showcase frame — Teacher's Profile screens */}
                   <div
-                    className="w-full rounded-[20px] flex flex-col md:flex-row items-center justify-center gap-8 md:gap-8 px-6 py-10 sm:py-16 h-[420px] md:h-[600px] lg:h-[786px]"
+                    className="w-full rounded-[20px] flex flex-col md:flex-row items-center justify-center gap-8 md:gap-4 lg:gap-6 px-6 py-10 sm:py-16 md:h-[600px] lg:h-[786px]"
                     style={{ backgroundColor: '#127FBE' }}
-                  />
+                  >
+                    {[
+                      "Teacher's Profile One.png",
+                      "Teacher's Profile Two.png",
+                      "Teacher's Profile Three.png",
+                      "Teacher's Profile Four.png",
+                    ].map((name, i) => (
+                      <img
+                        key={i}
+                        src={import.meta.env.BASE_URL + `assets/img/PT/${name}`}
+                        alt={`Pluritongues ${name.replace('.png', '')}`}
+                        className="object-contain w-4/5 max-w-[260px] md:w-[22.5%] md:max-h-full h-auto drop-shadow-[0_18px_34px_rgba(0,0,0,0.28)]"
+                        loading="lazy"
+                      />
+                    ))}
+                  </div>
                 </section>
               )}
             </article>
