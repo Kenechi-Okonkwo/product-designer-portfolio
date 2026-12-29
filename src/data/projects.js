@@ -151,6 +151,7 @@ export const profile = {
   availability: 'Available for new roles & projects',
   education: 'B.Sc International Relations',
   links: {
+    portfolio: 'https://kenechi-okonkwo.github.io/product-designer-portfolio/',
     linkedin: 'https://www.linkedin.com/in/kenechi-okonkwo-36b05a195',
     behance: 'https://behance.net/keneokonkwo',
     github: 'https://github.com/Kenechi-Okonkwo',

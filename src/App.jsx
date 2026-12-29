@@ -19,8 +19,8 @@ function App() {
   }
 
   return (
-    <div className="min-h-screen bg-white text-[#111111]">
-      <div className="max-w-[1484px] mx-auto px-4 sm:px-5 lg:px-6 xl:px-7 py-4 lg:py-8">
+    <div className="min-h-screen bg-white text-[#111111] print:min-h-0">
+      <div className="app-shell max-w-[1484px] mx-auto px-4 sm:px-5 lg:px-6 xl:px-7 py-4 lg:py-8">
         <div className="lg:flex lg:items-start lg:gap-6">
           <Sidebar
             activeTab={activeTab}

@@ -7,8 +7,10 @@ import { skillCategories, tools } from '../data/skills'
 function ResumeModal({ onClose }) {
   useEffect(() => {
     document.body.style.overflow = 'hidden'
+    document.body.classList.add('resume-modal-open')
     return () => {
       document.body.style.overflow = ''
+      document.body.classList.remove('resume-modal-open')
     }
   }, [])
 
@@ -27,7 +29,7 @@ function ResumeModal({ onClose }) {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.2 }}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-0 sm:p-4 lg:p-6"
+      className="resume-print-backdrop fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-0 sm:p-4 lg:p-6"
       onClick={onClose}
     >
       <motion.div
@@ -39,10 +41,10 @@ function ResumeModal({ onClose }) {
         exit={{ opacity: 0, y: 16, scale: 0.985 }}
         transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
         onClick={e => e.stopPropagation()}
-        className="relative w-full max-w-[860px] h-full sm:h-[90vh] bg-white sm:rounded-[24px] overflow-hidden flex flex-col shadow-2xl border border-[#EAEAEA]"
+        className="resume-print-dialog relative w-full max-w-[860px] h-full sm:h-[90vh] bg-white sm:rounded-[24px] overflow-hidden flex flex-col shadow-2xl border border-[#EAEAEA]"
       >
         {/* Top bar */}
-        <div className="flex items-center justify-between px-6 py-4 bg-white border-b border-[#EAEAEA] shrink-0">
+        <div className="flex items-center justify-between px-6 py-4 bg-white border-b border-[#EAEAEA] shrink-0 print:hidden">
           <div>
             <h2 className="text-[15.5px] font-semibold text-[#111111]">Resume</h2>
             <p className="text-[12.5px] text-[#6E6E6E]">{profile.name} · Product Designer &amp; Design Engineer</p>
@@ -69,10 +71,10 @@ function ResumeModal({ onClose }) {
         </div>
 
         {/* Printable CV Sheet */}
-        <div className="overflow-y-auto flex-1 p-6 sm:p-10 bg-[#FAFAFA]">
+        <div className="resume-print-scroll overflow-y-auto flex-1 p-6 sm:p-10 bg-[#FAFAFA]">
           <div
             id="resume-printable"
-            className="bg-white border border-[#EAEAEA] rounded-[18px] p-7 sm:p-10 space-y-8 shadow-sm"
+            className="bg-white border border-[#EAEAEA] rounded-[18px] p-7 sm:p-10 space-y-8 print:space-y-5 shadow-sm"
           >
             {/* Header */}
             <header className="border-b border-[#EAEAEA] pb-6">
@@ -90,8 +92,8 @@ function ResumeModal({ onClose }) {
                 <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-[#111111] underline-offset-2 hover:underline">
                   linkedin.com/in/kenechi-okonkwo-36b05a195
                 </a>
-                <a href={profile.links.behance} target="_blank" rel="noopener noreferrer" className="hover:text-[#111111] underline-offset-2 hover:underline">
-                  behance.net/keneokonkwo
+                <a href={profile.links.portfolio} target="_blank" rel="noopener noreferrer" className="hover:text-[#111111] underline-offset-2 hover:underline">
+                  kenechi-okonkwo.github.io/product-designer-portfolio
                 </a>
               </div>
             </header>
@@ -113,10 +115,10 @@ function ResumeModal({ onClose }) {
               <h3 className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#8C8C8C] mb-4">
                 Experience
               </h3>
-              <div className="space-y-6">
+              <div className="space-y-6 print:space-y-4">
                 {experienceTimeline.map(item => (
-                  <div key={item.id}>
-                    <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-1.5">
+                  <div key={item.id} className="break-inside-avoid">
+                    <div className="flex flex-col sm:flex-row print:flex-row sm:items-baseline print:items-baseline justify-between gap-1 mb-1.5">
                       <h4 className="text-[15px] font-semibold text-[#111111]">
                         {item.role} <span className="font-normal text-[#555555]">— {item.company}</span>
                       </h4>
@@ -137,7 +139,7 @@ function ResumeModal({ onClose }) {
             </section>
 
             {/* Skills & Education */}
-            <div className="grid sm:grid-cols-2 gap-6 pt-2 border-t border-[#EAEAEA]">
+            <div className="grid sm:grid-cols-2 print:grid-cols-2 gap-6 pt-2 border-t border-[#EAEAEA] break-inside-avoid">
               <section>
                 <h3 className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#8C8C8C] mb-2.5">
                   Core Skills &amp; Tools
