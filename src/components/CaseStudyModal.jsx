@@ -1,11 +1,14 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import { HiXMark } from 'react-icons/hi2'
+import PluritonguesCaseStudy from './PluritonguesCaseStudy'
 import EngagementBar from './EngagementBar'
 import { useCaseStudyMetrics } from '../utils/caseStudyMeta'
 
 function CaseStudyModal({ project, onClose }) {
+  const scrollRef = useRef(null)
   const { readMinutes, views, likes, liked, toggleLike } = useCaseStudyMetrics(project)
+
   useEffect(() => {
     document.body.style.overflow = 'hidden'
     return () => {
@@ -20,6 +23,8 @@ function CaseStudyModal({ project, onClose }) {
     window.addEventListener('keydown', handleKey)
     return () => window.removeEventListener('keydown', handleKey)
   }, [onClose])
+
+  const isPluritongues = project.slug === 'pluritongues'
 
   return (
     <motion.div
@@ -85,7 +90,10 @@ function CaseStudyModal({ project, onClose }) {
         </div>
 
         {/* Scrollable body */}
-        <div className="overflow-y-auto flex-1 px-5 sm:px-8 lg:px-12 xl:px-16 py-6 sm:py-9">
+        <div
+          ref={scrollRef}
+          className={`overflow-y-auto flex-1 px-5 sm:px-8 lg:px-12 xl:px-16 ${isPluritongues ? 'pb-10' : 'py-6 sm:py-9'}`}
+        >
           {/* Mobile engagement bar */}
           <EngagementBar
             readMinutes={readMinutes}
@@ -93,198 +101,89 @@ function CaseStudyModal({ project, onClose }) {
             views={views}
             liked={liked}
             onToggleLike={toggleLike}
-            className="flex md:hidden mb-5"
+            className={`flex md:hidden ${isPluritongues ? 'pt-4 pb-1' : 'mb-5'}`}
           />
 
-          {/* Editorial Hero Banner matching the Bento card color */}
-          <div
-            style={{ backgroundColor: project.cardBg }}
-            className="rounded-[20px] p-7 sm:p-10 lg:p-12 text-white mb-10"
-          >
-            <div className="flex flex-wrap gap-2 mb-4">
-              {project.tags.map(tag => (
-                <span
-                  key={tag}
-                  className="px-2.5 py-1 rounded-[6px] bg-white/15 text-[11px] font-semibold tracking-[0.06em] uppercase"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
+          {isPluritongues ? (
+            <PluritonguesCaseStudy scrollContainerRef={scrollRef} />
+          ) : (
+            <>
+              {/* Editorial Hero Banner matching the Bento card color */}
+              <div
+                style={{ backgroundColor: project.cardBg }}
+                className="rounded-[20px] p-7 sm:p-10 lg:p-12 text-white mb-10"
+              >
+                <div className="flex flex-wrap gap-2 mb-4">
+                  {project.tags.map(tag => (
+                    <span
+                      key={tag}
+                      className="px-2.5 py-1 rounded-[6px] bg-white/15 text-[11px] font-semibold tracking-[0.06em] uppercase"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
 
-            <div className="flex items-center gap-4 mb-4">
-              {project.logo && (
-                <img
-                  src={import.meta.env.BASE_URL + project.logo}
-                  alt={`${project.name} logo`}
-                  className="w-[54px] h-[54px] sm:w-[64px] sm:h-[64px] lg:w-[70px] lg:h-[70px] rounded-[12px] object-cover shrink-0 shadow-sm ring-1 ring-white/20"
-                />
-              )}
-              <div className="min-w-0">
-                <h1 className="text-[26px] sm:text-[34px] lg:text-[38px] font-semibold leading-[1.15] tracking-[-0.025em] max-w-3xl mb-1 lg:mb-1.5">
-                  {project.name}
-                </h1>
-                <p className="text-[14px] sm:text-[15.5px] font-medium leading-[1.35] text-white/90 max-w-3xl">
-                  {project.tagline}
-                </p>
-              </div>
-            </div>
-            <p className="text-[15px] sm:text-[16.5px] text-white/80 max-w-3xl leading-relaxed mb-6">
-              {project.description}
-            </p>
-
-            <div className="flex flex-wrap gap-2">
-              {project.tech.map(item => (
-                <span
-                  key={item}
-                  className="px-3 py-1 rounded-full bg-black/20 text-white/90 text-[12.5px] font-medium"
-                >
-                  {item}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          {/* Long-form narrative case study (Pluritongues) */}
-          {project.headline && (
-            <article className="space-y-12 max-w-[1200px] mx-auto">
-              <div className="max-w-[820px] mx-auto text-center">
-                <h2 className="text-[26px] sm:text-[36px] font-semibold tracking-[-0.025em] leading-[1.18] text-[#111111] whitespace-pre-line mb-6">
-                  {project.headline}
-                </h2>
-                {project.subtext && (
-                  <p className="text-[15.5px] sm:text-[16.5px] leading-[1.75] text-[#555555]">
-                    {project.subtext}
-                  </p>
-                )}
-              </div>
-
-              {project.headlineImages && project.headlineImages.length > 0 && (
-                <div className="flex flex-wrap justify-center gap-6">
-                  {project.headlineImages.map((src, i) => (
+                <div className="flex items-center gap-4 mb-4">
+                  {project.logo && (
                     <img
-                      key={i}
-                      src={import.meta.env.BASE_URL + src}
-                      alt={`${project.name} visual ${i + 1}`}
-                      className="w-[240px] h-[240px] sm:w-[340px] sm:h-[340px] object-cover rounded-[18px] border border-[#EAEAEA]"
-                      loading="lazy"
+                      src={import.meta.env.BASE_URL + project.logo}
+                      alt={`${project.name} logo`}
+                      className="w-[54px] h-[54px] sm:w-[64px] sm:h-[64px] lg:w-[70px] lg:h-[70px] rounded-[12px] object-cover shrink-0 shadow-sm ring-1 ring-white/20"
                     />
+                  )}
+                  <div className="min-w-0">
+                    <h1 className="text-[26px] sm:text-[34px] lg:text-[38px] font-semibold leading-[1.15] tracking-[-0.025em] max-w-3xl mb-1 lg:mb-1.5">
+                      {project.name}
+                    </h1>
+                    <p className="text-[14px] sm:text-[15.5px] font-medium leading-[1.35] text-white/90 max-w-3xl">
+                      {project.tagline}
+                    </p>
+                  </div>
+                </div>
+                <p className="text-[15px] sm:text-[16.5px] text-white/80 max-w-3xl leading-relaxed mb-6">
+                  {project.description}
+                </p>
+
+                <div className="flex flex-wrap gap-2">
+                  {project.tech.map(item => (
+                    <span
+                      key={item}
+                      className="px-3 py-1 rounded-full bg-black/20 text-white/90 text-[12.5px] font-medium"
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              {/* Visual gallery slides (Pulito, Vanta Business, Evently, TripMatch, UI Showcase) */}
+              {project.images && project.images.length > 0 && (
+                <div className="space-y-6">
+                  {project.images.map((src, i) => (
+                    <figure
+                      key={i}
+                      className={
+                        project.galleryStyle === 'phone'
+                          ? 'rounded-[18px] overflow-hidden border border-[#EAEAEA] bg-[#F7F7F7] flex items-center justify-center py-10 sm:py-14 px-6'
+                          : 'rounded-[18px] overflow-hidden border border-[#EAEAEA] bg-[#F7F7F7]'
+                      }
+                    >
+                      <img
+                        src={import.meta.env.BASE_URL + src}
+                        alt={`${project.name} screen ${i + 1}`}
+                        className={
+                          project.galleryStyle === 'phone'
+                            ? 'max-h-[76vh] w-auto block object-contain drop-shadow-[0_20px_40px_rgba(0,0,0,0.18)]'
+                            : 'w-full h-auto block object-contain'
+                        }
+                        loading="lazy"
+                      />
+                    </figure>
                   ))}
                 </div>
               )}
-
-              {project.overviewTitle && (
-                <section className="max-w-[820px] mx-auto">
-                  <h3 className="text-[22px] sm:text-[26px] font-semibold tracking-[-0.02em] text-[#111111] mb-4">
-                    {project.overviewTitle}
-                  </h3>
-                  <p className="text-[15.5px] leading-[1.78] text-[#555555] whitespace-pre-line">
-                    {project.overviewText}
-                  </p>
-                </section>
-              )}
-
-              {project.goalsTitle && (
-                <section className="max-w-[820px] mx-auto">
-                  <h3 className="text-[22px] sm:text-[26px] font-semibold tracking-[-0.02em] text-[#111111] mb-4">
-                    {project.goalsTitle}
-                  </h3>
-                  <p className="text-[15.5px] leading-[1.78] text-[#555555] whitespace-pre-line">
-                    {project.goalsText}
-                  </p>
-                </section>
-              )}
-
-              {project.appOverviewTitle && (
-                <section className="space-y-8">
-                  <div className="max-w-[820px] mx-auto">
-                    <h3 className="text-[22px] sm:text-[26px] font-semibold tracking-[-0.02em] text-[#111111] mb-4">
-                      {project.appOverviewTitle}
-                    </h3>
-                    <p className="text-[15.5px] leading-[1.78] text-[#555555] whitespace-pre-line">
-                      {project.appOverviewText}
-                    </p>
-                  </div>
-
-                  {/* Pluritongues 3-screen mobile UI showcase */}
-                  <div
-                    className="w-full rounded-[20px] flex flex-col md:flex-row items-center justify-center gap-8 md:gap-8 px-6 py-10 sm:py-16 md:h-[600px] lg:h-[786px]"
-                    style={{ backgroundColor: '#127FBE' }}
-                  >
-                    {['Home Screen One.png', 'Home Screen Two.png', 'Home Screen Three.png'].map((name, i) => (
-                      <img
-                        key={i}
-                        src={import.meta.env.BASE_URL + `assets/img/PT/${name}`}
-                        alt={`Pluritongues ${name.replace('.png', '')}`}
-                        className="object-contain w-4/5 max-w-[280px] md:w-[28%] md:max-h-full h-auto drop-shadow-[0_18px_34px_rgba(0,0,0,0.28)]"
-                        loading="lazy"
-                      />
-                    ))}
-                  </div>
-                </section>
-              )}
-
-              {project.competitorsTitle && (
-                <section className="space-y-8 pb-4">
-                  <div className="max-w-[820px] mx-auto">
-                    <h3 className="text-[22px] sm:text-[26px] font-semibold tracking-[-0.02em] text-[#111111] mb-4">
-                      {project.competitorsTitle}
-                    </h3>
-                    <p className="text-[15.5px] leading-[1.78] text-[#555555] whitespace-pre-line">
-                      {project.competitorsText}
-                    </p>
-                  </div>
-
-                  {/* Second matching Pluritongues blue showcase frame — Teacher's Profile screens */}
-                  <div
-                    className="w-full rounded-[20px] flex flex-col md:flex-row items-center justify-center gap-8 md:gap-4 lg:gap-6 px-6 py-10 sm:py-16 md:h-[600px] lg:h-[786px]"
-                    style={{ backgroundColor: '#127FBE' }}
-                  >
-                    {[
-                      "Teacher's Profile One.png",
-                      "Teacher's Profile Two.png",
-                      "Teacher's Profile Three.png",
-                      "Teacher's Profile Four.png",
-                    ].map((name, i) => (
-                      <img
-                        key={i}
-                        src={import.meta.env.BASE_URL + `assets/img/PT/${name}`}
-                        alt={`Pluritongues ${name.replace('.png', '')}`}
-                        className="object-contain w-4/5 max-w-[260px] md:w-[22.5%] md:max-h-full h-auto drop-shadow-[0_18px_34px_rgba(0,0,0,0.28)]"
-                        loading="lazy"
-                      />
-                    ))}
-                  </div>
-                </section>
-              )}
-            </article>
-          )}
-
-          {/* Visual gallery slides (Pulito, Vanta Business, Evently, TripMatch, UI Showcase) */}
-          {project.images && project.images.length > 0 && (
-            <div className="space-y-6">
-              {project.images.map((src, i) => (
-                <figure
-                  key={i}
-                  className={
-                    project.galleryStyle === 'phone'
-                      ? 'rounded-[18px] overflow-hidden border border-[#EAEAEA] bg-[#F7F7F7] flex items-center justify-center py-10 sm:py-14 px-6'
-                      : 'rounded-[18px] overflow-hidden border border-[#EAEAEA] bg-[#F7F7F7]'
-                  }
-                >
-                  <img
-                    src={import.meta.env.BASE_URL + src}
-                    alt={`${project.name} screen ${i + 1}`}
-                    className={
-                      project.galleryStyle === 'phone'
-                        ? 'max-h-[76vh] w-auto block object-contain drop-shadow-[0_20px_40px_rgba(0,0,0,0.18)]'
-                        : 'w-full h-auto block object-contain'
-                    }
-                    loading="lazy"
-                  />
-                </figure>
-              ))}
-            </div>
+            </>
           )}
         </div>
       </motion.div>
