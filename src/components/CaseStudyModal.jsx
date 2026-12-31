@@ -1,8 +1,11 @@
 import React, { useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { HiXMark } from 'react-icons/hi2'
+import EngagementBar from './EngagementBar'
+import { useCaseStudyMetrics } from '../utils/caseStudyMeta'
 
 function CaseStudyModal({ project, onClose }) {
+  const { readMinutes, views, likes, liked, toggleLike } = useCaseStudyMetrics(project)
   useEffect(() => {
     document.body.style.overflow = 'hidden'
     return () => {
@@ -60,18 +63,39 @@ function CaseStudyModal({ project, onClose }) {
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close case study"
-            className="w-9 h-9 rounded-full border border-[#EAEAEA] hover:border-[#111111] text-[#666666] hover:text-[#111111] flex items-center justify-center transition-colors shrink-0"
-          >
-            <HiXMark size={18} />
-          </button>
+          <div className="flex items-center gap-3 shrink-0">
+            <EngagementBar
+              readMinutes={readMinutes}
+              likes={likes}
+              views={views}
+              liked={liked}
+              onToggleLike={toggleLike}
+              className="hidden md:flex"
+            />
+
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close case study"
+              className="w-9 h-9 rounded-full border border-[#EAEAEA] hover:border-[#111111] text-[#666666] hover:text-[#111111] flex items-center justify-center transition-colors shrink-0"
+            >
+              <HiXMark size={18} />
+            </button>
+          </div>
         </div>
 
         {/* Scrollable body */}
         <div className="overflow-y-auto flex-1 px-5 sm:px-8 lg:px-12 xl:px-16 py-6 sm:py-9">
+          {/* Mobile engagement bar */}
+          <EngagementBar
+            readMinutes={readMinutes}
+            likes={likes}
+            views={views}
+            liked={liked}
+            onToggleLike={toggleLike}
+            className="flex md:hidden mb-5"
+          />
+
           {/* Editorial Hero Banner matching the Bento card color */}
           <div
             style={{ backgroundColor: project.cardBg }}

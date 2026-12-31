@@ -64,6 +64,14 @@ function Sidebar({ activeTab, onTabChange, onOpenResume }) {
           >
             LinkedIn
           </a>
+          <a
+            href={profile.links.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full text-left px-4 py-1.5 rounded-full text-[14px] text-[#555555] hover:text-[#111111] transition-colors duration-150"
+          >
+            GitHub
+          </a>
           <button
             type="button"
             onClick={onOpenResume}
