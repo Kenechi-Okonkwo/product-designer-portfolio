@@ -105,6 +105,51 @@
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
+
+  .tm-ticker {
+    animation: tm-scroll-left 28s linear infinite;
+  }
+
+  .tm-marquee-left {
+    animation: tm-scroll-left 44s linear infinite;
+  }
+
+  .tm-marquee-right {
+    animation: tm-scroll-right 48s linear infinite;
+  }
+}
+
+@keyframes tm-scroll-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes tm-scroll-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tm-ticker:hover {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tm-ticker,
+  .tm-marquee-left,
+  .tm-marquee-right {
+    animation: none !important;
+    transform: none !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

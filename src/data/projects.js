@@ -90,6 +90,7 @@ export const projects = [
     name: 'TripMatch',
     tagline: 'Travel Comparison Platform',
     tags: ['TRAVEL', 'B2C'],
+    readTimeMinutes: 3,
     cardBg: '#2A4A9E',
     mockupType: 'framed-phone',
     cardImage: 'assets/img/cards/tripmatch-screen.png',
@@ -98,8 +99,13 @@ export const projects = [
       'Travel comparison experience surfacing personalised flight, hotel, and itinerary options to cut decision fatigue and speed up trip planning.',
     category: 'design',
     tech: ['UI/UX Design', 'Figma', 'Interaction Design', 'User Testing'],
-    image: 'assets/img/TripMatch/TripMatch.jpg',
-    images: ['assets/img/TripMatch/TripMatch.jpg'],
+    image: 'assets/img/TripMatch/Result.png',
+    images: [
+      'assets/img/TripMatch/Result.png',
+      'assets/img/TripMatch/Home-1.png',
+      'assets/img/TripMatch/Result-2.png',
+      'assets/img/TripMatch/Result-5.png',
+    ],
   },
   {
     id: 2,
