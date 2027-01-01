@@ -66,6 +66,9 @@ async function fetchCounter(action, key, signal) {
  */
 export function getReadingTimeMinutes(project) {
   if (!project) return 1
+  if (typeof project.readTimeMinutes === 'number' && project.readTimeMinutes > 0) {
+    return Math.round(project.readTimeMinutes)
+  }
 
   const text = [
     project.name,
