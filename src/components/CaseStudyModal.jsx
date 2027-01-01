@@ -4,6 +4,7 @@ import { HiXMark } from 'react-icons/hi2'
 import { useModalFocusTrap } from '../hooks/useModalFocusTrap'
 import PluritonguesCaseStudy from './PluritonguesCaseStudy'
 import PulitoCaseStudy from './PulitoCaseStudy'
+import VantaCaseStudy from './VantaCaseStudy'
 import EngagementBar from './EngagementBar'
 import { useCaseStudyMetrics } from '../utils/caseStudyMeta'
 
@@ -19,6 +20,7 @@ function CaseStudyModal({ project, onClose }) {
 
   const isPluritongues = project.slug === 'pluritongues'
   const isPulito = project.slug === 'pulito'
+  const isVanta = project.slug === 'vanta-business'
 
   return (
     <motion.div
@@ -105,6 +107,8 @@ function CaseStudyModal({ project, onClose }) {
             <PluritonguesCaseStudy scrollContainerRef={scrollRef} />
           ) : isPulito ? (
             <PulitoCaseStudy />
+          ) : isVanta ? (
+            <VantaCaseStudy />
           ) : (
             <>
               {/* Editorial Hero Banner matching the Bento card color */}
