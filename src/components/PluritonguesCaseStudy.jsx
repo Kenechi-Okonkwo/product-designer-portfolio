@@ -4,6 +4,7 @@ import { HiChevronLeft, HiChevronRight } from 'react-icons/hi2'
 
 const base = import.meta.env.BASE_URL
 const ptImg = filename => `${base}assets/img/PT/${encodeURI(filename)}`
+const EASE_OUT = [0.23, 1, 0.32, 1]
 
 const chapters = [
   { id: 'pt-overview', num: '01', label: 'Overview' },
@@ -135,12 +136,14 @@ const brandSwatches = [
 function FramedPhone({ filename, alt, className = '' }) {
   return (
     <div
-      className={`rounded-[32px] border-[7px] border-[#111111] bg-[#111111] shadow-[0_20px_48px_rgba(15,23,42,0.16)] ring-1 ring-black/10 overflow-hidden ${className}`}
+      className={`aspect-[375/812] rounded-[32px] border-[7px] border-[#111111] bg-[#111111] shadow-[0_20px_48px_rgba(15,23,42,0.16)] ring-1 ring-black/10 overflow-hidden ${className}`}
     >
       <img
         src={ptImg(filename)}
         alt={alt}
-        className="w-full h-auto block rounded-[24px] bg-white"
+        width={375}
+        height={812}
+        className="w-full h-full object-cover object-top block rounded-[24px] bg-white"
         loading="lazy"
       />
     </div>
@@ -149,19 +152,23 @@ function FramedPhone({ filename, alt, className = '' }) {
 
 function RawPhone({ filename, alt, className = '' }) {
   return (
-    <img
-      src={ptImg(filename)}
-      alt={alt}
-      className={`w-full h-auto block drop-shadow-[0_22px_40px_rgba(15,23,42,0.22)] ${className}`}
-      loading="lazy"
-    />
+    <div className={`aspect-[674/1404] ${className}`}>
+      <img
+        src={ptImg(filename)}
+        alt={alt}
+        width={674}
+        height={1404}
+        className="w-full h-full object-contain block drop-shadow-[0_22px_40px_rgba(15,23,42,0.22)]"
+        loading="lazy"
+      />
+    </div>
   )
 }
 
 function SectionHeading({ tag, title, lead }) {
   return (
     <div className="max-w-[740px]">
-      <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.1em] text-[#127FBE] mb-2.5">
+      <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.1em] text-[#0E6BA8] mb-2.5">
         {tag}
       </span>
       <h2 className="text-[24px] sm:text-[30px] font-semibold tracking-[-0.025em] leading-[1.2] text-[#111111] mb-3.5">
@@ -192,6 +199,26 @@ function PluritonguesCaseStudy({ scrollContainerRef }) {
     }
   }
 
+  const handleTutorKeyDown = e => {
+    if (e.key === 'ArrowRight') {
+      e.preventDefault()
+      setActiveTutorIdx(p => (p + 1) % tutorScreens.length)
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault()
+      setActiveTutorIdx(p => (p - 1 + tutorScreens.length) % tutorScreens.length)
+    }
+  }
+
+  const handleBookingKeyDown = e => {
+    if (e.key === 'ArrowRight') {
+      e.preventDefault()
+      setActiveBookingIdx(p => (p + 1) % bookingSteps.length)
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault()
+      setActiveBookingIdx(p => (p - 1 + bookingSteps.length) % bookingSteps.length)
+    }
+  }
+
   return (
     <div className="relative">
       {/* Sticky Chapter Jump Nav (Drew Hansen + Evan Yudistira pattern) */}
@@ -202,9 +229,9 @@ function PluritonguesCaseStudy({ scrollContainerRef }) {
               key={ch.id}
               type="button"
               onClick={() => scrollToSection(ch.id)}
-              className="whitespace-nowrap inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[12.5px] font-medium text-[#555555] hover:text-[#111111] hover:bg-[#F4F4F5] transition-colors"
+              className="pressable whitespace-nowrap inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[12.5px] font-medium text-[#555555] hover:text-[#111111] hover:bg-[#F4F4F5]"
             >
-              <span className="text-[11px] font-semibold text-[#127FBE]">{ch.num}</span>
+              <span className="text-[11px] font-semibold text-[#0E6BA8] tabular-nums">{ch.num}</span>
               <span>{ch.label}</span>
             </button>
           ))}
@@ -260,7 +287,7 @@ function PluritonguesCaseStudy({ scrollContainerRef }) {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 p-5 sm:p-6 rounded-[18px] bg-[#F7F7F7] border border-[#EAEAEA]">
             {metadata.map(item => (
               <div key={item.label}>
-                <span className="block text-[11px] font-semibold uppercase tracking-[0.08em] text-[#8C8C8C] mb-1">
+                <span className="block text-[11px] font-semibold uppercase tracking-[0.08em] text-[#666666] mb-1">
                   {item.label}
                 </span>
                 <span className="text-[13.5px] sm:text-[14px] font-medium text-[#111111]">
@@ -384,7 +411,7 @@ function PluritonguesCaseStudy({ scrollContainerRef }) {
                 className="rounded-[20px] bg-white border border-[#EAEAEA] p-6 flex flex-col justify-between"
               >
                 <div>
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#8C8C8C] block mb-1.5">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#666666] block mb-1.5">
                     {bucket.tier}
                   </span>
                   <h3 className="text-[17px] font-semibold text-[#111111] mb-3">{bucket.title}</h3>
@@ -460,7 +487,7 @@ function PluritonguesCaseStudy({ scrollContainerRef }) {
           {/* FLOW 1: HOME & DAILY DISCOVERY */}
           <div className="space-y-6">
             <div className="max-w-[700px]">
-              <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#8C8C8C] block mb-1.5">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#666666] block mb-1.5">
                 Flow 01 · Home &amp; Discovery
               </span>
               <h3 className="text-[20px] sm:text-[23px] font-semibold tracking-[-0.02em] text-[#111111] mb-2">
@@ -507,7 +534,7 @@ function PluritonguesCaseStudy({ scrollContainerRef }) {
           {/* FLOW 2: TUTOR PROFILE — INTERACTIVE 4-STEP STAGE */}
           <div className="space-y-6">
             <div className="max-w-[700px]">
-              <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#8C8C8C] block mb-1.5">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#666666] block mb-1.5">
                 Flow 02 · Tutor Discovery &amp; Trust
               </span>
               <h3 className="text-[20px] sm:text-[23px] font-semibold tracking-[-0.02em] text-[#111111] mb-2">
@@ -518,7 +545,10 @@ function PluritonguesCaseStudy({ scrollContainerRef }) {
               </p>
             </div>
 
-            <div className="rounded-[24px] bg-[#F5F7F9] border border-[#EAEAEA] p-6 sm:p-9">
+            <div
+              onKeyDown={handleTutorKeyDown}
+              className="rounded-[24px] bg-[#F5F7F9] border border-[#EAEAEA] p-6 sm:p-9"
+            >
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 {/* Left interactive selector */}
                 <div className="lg:col-span-6 space-y-2.5">
@@ -528,16 +558,17 @@ function PluritonguesCaseStudy({ scrollContainerRef }) {
                       <button
                         key={screen.file}
                         type="button"
+                        aria-pressed={isActive}
                         onClick={() => setActiveTutorIdx(idx)}
-                        className={`w-full text-left p-4 sm:p-5 rounded-[16px] border transition-all duration-200 ${
+                        className={`pressable w-full text-left p-4 sm:p-5 rounded-[16px] border ${
                           isActive
-                            ? 'bg-white border-[#127FBE] shadow-[0_6px_20px_rgba(18,127,190,0.08)]'
-                            : 'bg-transparent border-transparent hover:bg-white/70 hover:border-[#E2E8F0]'
+                            ? 'bg-white border-[#0E6BA8] shadow-[0_6px_20px_rgba(14,107,168,0.08)]'
+                            : 'bg-transparent border-transparent hover:bg-white/75 hover:border-[#DCE3EA]'
                         }`}
                       >
                         <span
                           className={`text-[11px] font-semibold uppercase tracking-[0.08em] block mb-1 ${
-                            isActive ? 'text-[#127FBE]' : 'text-[#8C8C8C]'
+                            isActive ? 'text-[#0E6BA8]' : 'text-[#666666]'
                           }`}
                         >
                           {screen.tag}
@@ -555,14 +586,14 @@ function PluritonguesCaseStudy({ scrollContainerRef }) {
 
                 {/* Right animated phone stage */}
                 <div className="lg:col-span-6 flex flex-col items-center">
-                  <div className="w-[235px] sm:w-[265px] min-h-[470px] flex items-center justify-center">
+                  <div className="w-[235px] sm:w-[265px] aspect-[674/1404] flex items-center justify-center">
                     <AnimatePresence mode="wait">
                       <motion.div
                         key={tutorScreens[activeTutorIdx].file}
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -10 }}
-                        transition={{ duration: 0.22 }}
+                        initial={{ opacity: 0, filter: 'blur(3px)', scale: 0.985 }}
+                        animate={{ opacity: 1, filter: 'blur(0px)', scale: 1 }}
+                        exit={{ opacity: 0, filter: 'blur(3px)', scale: 0.985 }}
+                        transition={{ duration: 0.18, ease: EASE_OUT }}
                         className="w-full"
                       >
                         <RawPhone
@@ -574,25 +605,25 @@ function PluritonguesCaseStudy({ scrollContainerRef }) {
                   </div>
 
                   {/* Prev / Next arrows */}
-                  <div className="flex items-center gap-3 mt-4">
+                  <div className="flex items-center gap-3 mt-4" aria-live="polite">
                     <button
                       type="button"
                       onClick={() => setActiveTutorIdx(p => (p - 1 + tutorScreens.length) % tutorScreens.length)}
                       aria-label="Previous tutor screen"
-                      className="w-9 h-9 rounded-full bg-white border border-[#E2E8F0] hover:border-[#111111] text-[#333333] flex items-center justify-center transition-colors"
+                      className="pressable w-9 h-9 rounded-full bg-white border border-[#DCE3EA] hover:border-[#111111] text-[#333333] flex items-center justify-center"
                     >
-                      <HiChevronLeft size={16} />
+                      <HiChevronLeft size={16} aria-hidden="true" />
                     </button>
-                    <span className="text-[12.5px] font-medium text-[#666666]">
+                    <span className="text-[12.5px] font-medium text-[#555555] tabular-nums min-w-[3.2ch] text-center">
                       {activeTutorIdx + 1} / {tutorScreens.length}
                     </span>
                     <button
                       type="button"
                       onClick={() => setActiveTutorIdx(p => (p + 1) % tutorScreens.length)}
                       aria-label="Next tutor screen"
-                      className="w-9 h-9 rounded-full bg-white border border-[#E2E8F0] hover:border-[#111111] text-[#333333] flex items-center justify-center transition-colors"
+                      className="pressable w-9 h-9 rounded-full bg-white border border-[#DCE3EA] hover:border-[#111111] text-[#333333] flex items-center justify-center"
                     >
-                      <HiChevronRight size={16} />
+                      <HiChevronRight size={16} aria-hidden="true" />
                     </button>
                   </div>
                 </div>
@@ -603,7 +634,7 @@ function PluritonguesCaseStudy({ scrollContainerRef }) {
           {/* FLOW 3: MULTI-SESSION BOOKING & CHECKOUT STEPPER */}
           <div className="space-y-6">
             <div className="max-w-[700px]">
-              <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#8C8C8C] block mb-1.5">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#666666] block mb-1.5">
                 Flow 03 · Multi-Session Booking &amp; Checkout
               </span>
               <h3 className="text-[20px] sm:text-[23px] font-semibold tracking-[-0.02em] text-[#111111] mb-2">
@@ -614,7 +645,10 @@ function PluritonguesCaseStudy({ scrollContainerRef }) {
               </p>
             </div>
 
-            <div className="rounded-[24px] bg-[#F5F7F9] border border-[#EAEAEA] p-6 sm:p-9">
+            <div
+              onKeyDown={handleBookingKeyDown}
+              className="rounded-[24px] bg-[#F5F7F9] border border-[#EAEAEA] p-6 sm:p-9"
+            >
               {/* Step tabs */}
               <div className="flex flex-wrap justify-center gap-2 mb-8">
                 {bookingSteps.map((s, idx) => {
@@ -623,11 +657,12 @@ function PluritonguesCaseStudy({ scrollContainerRef }) {
                     <button
                       key={s.file}
                       type="button"
+                      aria-pressed={isActive}
                       onClick={() => setActiveBookingIdx(idx)}
-                      className={`px-3.5 py-1.5 rounded-full text-[12.5px] font-medium transition-all ${
+                      className={`pressable px-3.5 py-1.5 rounded-full text-[12.5px] font-medium tabular-nums ${
                         isActive
-                          ? 'bg-[#111111] text-white shadow-xs'
-                          : 'bg-white border border-[#E2E8F0] text-[#555555] hover:border-[#111111] hover:text-[#111111]'
+                          ? 'bg-[#111111] text-white'
+                          : 'bg-white border border-[#DCE3EA] text-[#555555] hover:border-[#111111] hover:text-[#111111]'
                       }`}
                     >
                       {s.step}
@@ -643,19 +678,19 @@ function PluritonguesCaseStudy({ scrollContainerRef }) {
                     type="button"
                     onClick={() => setActiveBookingIdx(p => (p - 1 + bookingSteps.length) % bookingSteps.length)}
                     aria-label="Previous booking step"
-                    className="w-10 h-10 rounded-full bg-white border border-[#E2E8F0] hover:border-[#111111] text-[#333333] flex items-center justify-center transition-colors shrink-0"
+                    className="pressable w-10 h-10 rounded-full bg-white border border-[#DCE3EA] hover:border-[#111111] text-[#333333] flex items-center justify-center shrink-0"
                   >
-                    <HiChevronLeft size={18} />
+                    <HiChevronLeft size={18} aria-hidden="true" />
                   </button>
 
                   <div className="w-[225px] sm:w-[255px]">
                     <AnimatePresence mode="wait">
                       <motion.div
                         key={bookingSteps[activeBookingIdx].file}
-                        initial={{ opacity: 0, x: 16 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        exit={{ opacity: 0, x: -16 }}
-                        transition={{ duration: 0.22 }}
+                        initial={{ opacity: 0, filter: 'blur(3px)', scale: 0.985 }}
+                        animate={{ opacity: 1, filter: 'blur(0px)', scale: 1 }}
+                        exit={{ opacity: 0, filter: 'blur(3px)', scale: 0.985 }}
+                        transition={{ duration: 0.18, ease: EASE_OUT }}
                       >
                         <FramedPhone
                           filename={bookingSteps[activeBookingIdx].file}
@@ -669,14 +704,14 @@ function PluritonguesCaseStudy({ scrollContainerRef }) {
                     type="button"
                     onClick={() => setActiveBookingIdx(p => (p + 1) % bookingSteps.length)}
                     aria-label="Next booking step"
-                    className="w-10 h-10 rounded-full bg-white border border-[#E2E8F0] hover:border-[#111111] text-[#333333] flex items-center justify-center transition-colors shrink-0"
+                    className="pressable w-10 h-10 rounded-full bg-white border border-[#DCE3EA] hover:border-[#111111] text-[#333333] flex items-center justify-center shrink-0"
                   >
-                    <HiChevronRight size={18} />
+                    <HiChevronRight size={18} aria-hidden="true" />
                   </button>
                 </div>
 
-                <div className="text-center max-w-[460px] mt-6">
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#127FBE]">
+                <div className="text-center max-w-[460px] mt-6 min-h-[88px]" aria-live="polite">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#0E6BA8] tabular-nums">
                     {bookingSteps[activeBookingIdx].step} of 05
                   </span>
                   <h4 className="text-[17px] font-semibold text-[#111111] mt-1 mb-1.5">
@@ -693,7 +728,7 @@ function PluritonguesCaseStudy({ scrollContainerRef }) {
           {/* FLOW 4: DIRECT MESSAGING & HUMAN CONNECTION */}
           <div className="space-y-6">
             <div className="max-w-[700px]">
-              <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#8C8C8C] block mb-1.5">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#666666] block mb-1.5">
                 Flow 04 · Community &amp; Direct Messaging
               </span>
               <h3 className="text-[20px] sm:text-[23px] font-semibold tracking-[-0.02em] text-[#111111] mb-2">
@@ -740,7 +775,7 @@ function PluritonguesCaseStudy({ scrollContainerRef }) {
           {/* FLOW 5: SCHEDULE, CLASSROOM ENTRY & COMPLETION LOOP */}
           <div className="space-y-6">
             <div className="max-w-[700px]">
-              <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#8C8C8C] block mb-1.5">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#666666] block mb-1.5">
                 Flow 05 · Schedule &amp; Post-Lesson Loop
               </span>
               <h3 className="text-[20px] sm:text-[23px] font-semibold tracking-[-0.02em] text-[#111111] mb-2">
@@ -867,7 +902,7 @@ function PluritonguesCaseStudy({ scrollContainerRef }) {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             <div className="rounded-[20px] bg-[#F7F7F7] border border-[#EAEAEA] p-6 sm:p-7">
-              <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#127FBE] block mb-2">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#0E6BA8] block mb-2">
                 Reflection 01
               </span>
               <h3 className="text-[17px] font-semibold text-[#111111] mb-2">
@@ -879,7 +914,7 @@ function PluritonguesCaseStudy({ scrollContainerRef }) {
             </div>
 
             <div className="rounded-[20px] bg-[#F7F7F7] border border-[#EAEAEA] p-6 sm:p-7">
-              <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#127FBE] block mb-2">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#0E6BA8] block mb-2">
                 Reflection 02
               </span>
               <h3 className="text-[17px] font-semibold text-[#111111] mb-2">

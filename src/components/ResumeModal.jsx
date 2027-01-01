@@ -1,77 +1,73 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import { HiXMark, HiPrinter } from 'react-icons/hi2'
+import { useModalFocusTrap } from '../hooks/useModalFocusTrap'
 import { profile, experienceTimeline } from '../data/projects'
 import { skillCategories, tools } from '../data/skills'
 
+const EASE_OUT = [0.23, 1, 0.32, 1]
+
 function ResumeModal({ onClose }) {
+  const dialogRef = useRef(null)
+  useModalFocusTrap(dialogRef, onClose)
+
   useEffect(() => {
-    document.body.style.overflow = 'hidden'
     document.body.classList.add('resume-modal-open')
     return () => {
-      document.body.style.overflow = ''
       document.body.classList.remove('resume-modal-open')
     }
   }, [])
-
-  useEffect(() => {
-    const handleKey = e => {
-      if (e.key === 'Escape') onClose()
-    }
-    window.addEventListener('keydown', handleKey)
-    return () => window.removeEventListener('keydown', handleKey)
-  }, [onClose])
 
   return (
     <motion.div
       key="resume-backdrop"
       initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.2 }}
+      animate={{ opacity: 1, transition: { duration: 0.22, ease: EASE_OUT } }}
+      exit={{ opacity: 0, transition: { duration: 0.16, ease: EASE_OUT } }}
       className="resume-print-backdrop fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-0 sm:p-4 lg:p-6"
       onClick={onClose}
     >
       <motion.div
+        ref={dialogRef}
+        tabIndex={-1}
         role="dialog"
         aria-modal="true"
-        aria-label="Kene Okonkwo Resume"
-        initial={{ opacity: 0, y: 24, scale: 0.985 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        exit={{ opacity: 0, y: 16, scale: 0.985 }}
-        transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+        aria-labelledby="resume-modal-title"
+        initial={{ opacity: 0, scale: 0.96, y: 12 }}
+        animate={{ opacity: 1, scale: 1, y: 0, transition: { duration: 0.25, ease: EASE_OUT } }}
+        exit={{ opacity: 0, scale: 0.97, y: 8, transition: { duration: 0.18, ease: EASE_OUT } }}
         onClick={e => e.stopPropagation()}
-        className="resume-print-dialog relative w-full max-w-[860px] h-full sm:h-[90vh] bg-white sm:rounded-[24px] overflow-hidden flex flex-col shadow-2xl border border-[#EAEAEA]"
+        className="resume-print-dialog relative w-full max-w-[860px] h-[100dvh] sm:h-[90dvh] bg-white sm:rounded-[24px] overflow-hidden flex flex-col shadow-2xl border border-[#EAEAEA] focus:outline-none"
       >
         {/* Top bar */}
-        <div className="flex items-center justify-between px-6 py-4 bg-white border-b border-[#EAEAEA] shrink-0 print:hidden">
+        <div className="flex items-center justify-between px-6 pb-4 pt-[max(1rem,env(safe-area-inset-top))] bg-white border-b border-[#EAEAEA] shrink-0 print:hidden">
           <div>
-            <h2 className="text-[15.5px] font-semibold text-[#111111]">Resume</h2>
-            <p className="text-[12.5px] text-[#6E6E6E]">{profile.name} · Product Designer &amp; Design Engineer</p>
+            <h2 id="resume-modal-title" className="text-[15.5px] font-semibold text-[#111111]">Resume</h2>
+            <p className="text-[12.5px] text-[#666666]">{profile.name} · Product Designer &amp; Design Engineer</p>
           </div>
 
           <div className="flex items-center gap-2.5">
             <button
               type="button"
               onClick={() => window.print()}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#222222] hover:bg-black text-white text-[13px] font-medium transition-colors"
+              className="pressable inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#222222] hover:bg-black text-white text-[13px] font-medium"
             >
-              <HiPrinter size={15} />
+              <HiPrinter size={15} aria-hidden="true" />
               Print / Save PDF
             </button>
             <button
               type="button"
               onClick={onClose}
               aria-label="Close resume"
-              className="w-9 h-9 rounded-full border border-[#EAEAEA] hover:border-[#111111] text-[#666666] hover:text-[#111111] flex items-center justify-center transition-colors"
+              className="pressable w-9 h-9 rounded-full border border-[#EAEAEA] hover:border-[#111111] text-[#555555] hover:text-[#111111] flex items-center justify-center"
             >
-              <HiXMark size={18} />
+              <HiXMark size={18} aria-hidden="true" />
             </button>
           </div>
         </div>
 
         {/* Printable CV Sheet */}
-        <div className="resume-print-scroll overflow-y-auto flex-1 p-6 sm:p-10 bg-[#FAFAFA]">
+        <div className="resume-print-scroll overflow-y-auto overscroll-contain flex-1 p-6 sm:p-10 pb-[max(2.5rem,env(safe-area-inset-bottom))] bg-[#FAFAFA]">
           <div
             id="resume-printable"
             className="bg-white border border-[#EAEAEA] rounded-[18px] p-7 sm:p-10 space-y-8 print:space-y-5 shadow-sm"
@@ -100,7 +96,7 @@ function ResumeModal({ onClose }) {
 
             {/* Summary */}
             <section>
-              <h3 className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#8C8C8C] mb-2">
+              <h3 className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#666666] mb-2">
                 Summary
               </h3>
               <p className="text-[14px] leading-[1.65] text-[#444444]">
@@ -112,7 +108,7 @@ function ResumeModal({ onClose }) {
 
             {/* Experience */}
             <section>
-              <h3 className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#8C8C8C] mb-4">
+              <h3 className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#666666] mb-4">
                 Experience
               </h3>
               <div className="space-y-6 print:space-y-4">
@@ -122,7 +118,7 @@ function ResumeModal({ onClose }) {
                       <h4 className="text-[15px] font-semibold text-[#111111]">
                         {item.role} <span className="font-normal text-[#555555]">— {item.company}</span>
                       </h4>
-                      <span className="text-[12.5px] text-[#777777] shrink-0">
+                      <span className="text-[12.5px] text-[#666666] shrink-0 tabular-nums">
                         {item.period} · {item.location}
                       </span>
                     </div>
@@ -141,7 +137,7 @@ function ResumeModal({ onClose }) {
             {/* Skills & Education */}
             <div className="grid sm:grid-cols-2 print:grid-cols-2 gap-6 pt-2 border-t border-[#EAEAEA] break-inside-avoid">
               <section>
-                <h3 className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#8C8C8C] mb-2.5">
+                <h3 className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#666666] mb-2.5">
                   Core Skills &amp; Tools
                 </h3>
                 <p className="text-[13.5px] leading-[1.7] text-[#555555]">
@@ -153,7 +149,7 @@ function ResumeModal({ onClose }) {
               </section>
 
               <section>
-                <h3 className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#8C8C8C] mb-2.5">
+                <h3 className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#666666] mb-2.5">
                   Education
                 </h3>
                 <p className="text-[14.5px] font-semibold text-[#111111]">{profile.education}</p>

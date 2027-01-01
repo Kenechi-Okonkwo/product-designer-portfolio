@@ -24,8 +24,12 @@ function Sidebar({ activeTab, onTabChange, onOpenResume }) {
 
   return (
     <>
+      <span className="sr-only" role="status" aria-live="polite">
+        {copied ? `Copied ${profile.email} to clipboard` : ''}
+      </span>
+
       {/* Desktop floating vertical sidebar rail */}
-      <aside className="hidden lg:flex flex-col w-[148px] shrink-0 sticky top-8 h-[calc(100vh-4rem)] min-h-[600px] max-h-[820px] bg-[#F7F7F7] border border-[#EAEAEA] rounded-[22px] px-3 py-6 select-none">
+      <aside className="hidden lg:flex flex-col w-[148px] shrink-0 sticky top-8 h-[calc(100dvh-4rem)] min-h-[600px] max-h-[820px] bg-[#F7F7F7] border border-[#EAEAEA] rounded-[22px] px-3 py-6">
         {/* Primary views */}
         <nav aria-label="Primary navigation" className="flex flex-col gap-1">
           {navItems.map(item => {
@@ -34,8 +38,9 @@ function Sidebar({ activeTab, onTabChange, onOpenResume }) {
               <button
                 key={item.id}
                 type="button"
+                aria-current={isActive ? 'page' : undefined}
                 onClick={() => onTabChange(item.id)}
-                className={`relative w-full text-left px-4 py-2 rounded-full text-[14px] transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]/30 ${
+                className={`pressable relative w-full text-left px-4 py-2 rounded-full text-[14px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]/40 ${
                   isActive
                     ? 'text-[#111111] font-medium'
                     : 'text-[#555555] hover:text-[#111111]'
@@ -44,7 +49,7 @@ function Sidebar({ activeTab, onTabChange, onOpenResume }) {
                 {isActive && (
                   <motion.span
                     layoutId="sidebarActivePill"
-                    transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                    transition={{ type: 'spring', duration: 0.32, bounce: 0.1 }}
                     className="absolute inset-0 bg-white rounded-full shadow-[0_1px_3px_rgba(0,0,0,0.06)] border border-black/[0.04]"
                   />
                 )}
@@ -60,7 +65,7 @@ function Sidebar({ activeTab, onTabChange, onOpenResume }) {
             href={profile.links.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full text-left px-4 py-1.5 rounded-full text-[14px] text-[#555555] hover:text-[#111111] transition-colors duration-150"
+            className="pressable w-full text-left px-4 py-1.5 rounded-full text-[14px] text-[#555555] hover:text-[#111111]"
           >
             LinkedIn
           </a>
@@ -68,36 +73,40 @@ function Sidebar({ activeTab, onTabChange, onOpenResume }) {
             href={profile.links.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full text-left px-4 py-1.5 rounded-full text-[14px] text-[#555555] hover:text-[#111111] transition-colors duration-150"
+            className="pressable w-full text-left px-4 py-1.5 rounded-full text-[14px] text-[#555555] hover:text-[#111111]"
           >
             GitHub
           </a>
           <button
             type="button"
             onClick={onOpenResume}
-            className="w-full text-left px-4 py-1.5 rounded-full text-[14px] text-[#555555] hover:text-[#111111] transition-colors duration-150"
+            className="pressable w-full text-left px-4 py-1.5 rounded-full text-[14px] text-[#555555] hover:text-[#111111]"
           >
             Resume
           </button>
           <button
             type="button"
             onClick={handleCopyEmail}
-            className="w-full text-left px-4 py-1.5 rounded-full text-[14px] text-[#555555] hover:text-[#111111] transition-colors duration-150 inline-flex items-center gap-1.5"
+            className="pressable w-full text-left px-4 py-1.5 rounded-full text-[14px] text-[#555555] hover:text-[#111111] inline-grid items-center"
           >
-            {copied ? (
-              <span className="inline-flex items-center gap-1 text-emerald-700 font-medium">
-                <HiCheck size={14} />
-                Copied
-              </span>
-            ) : (
-              'Copy Email'
-            )}
+            <span className={`col-start-1 row-start-1 transition-opacity duration-150 ${copied ? 'opacity-0' : 'opacity-100'}`}>
+              Copy Email
+            </span>
+            <span
+              aria-hidden={!copied}
+              className={`col-start-1 row-start-1 inline-flex items-center gap-1 text-emerald-700 font-medium transition-opacity duration-150 ${
+                copied ? 'opacity-100' : 'opacity-0 pointer-events-none'
+              }`}
+            >
+              <HiCheck size={14} aria-hidden="true" />
+              Copied
+            </span>
           </button>
         </div>
       </aside>
 
       {/* Mobile & tablet sticky top navigation bar */}
-      <header className="lg:hidden sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-[#EAEAEA] -mx-4 sm:-mx-6 px-4 sm:px-6 py-3 mb-5">
+      <header className="lg:hidden sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-[#EAEAEA] -mx-4 sm:-mx-6 px-4 sm:px-6 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))] mb-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <nav
             aria-label="Mobile navigation"
@@ -109,11 +118,12 @@ function Sidebar({ activeTab, onTabChange, onOpenResume }) {
                 <button
                   key={item.id}
                   type="button"
+                  aria-current={isActive ? 'page' : undefined}
                   onClick={() => onTabChange(item.id)}
-                  className={`px-3 sm:px-3.5 py-1.5 rounded-full text-[12.5px] sm:text-[13px] transition-all duration-150 ${
+                  className={`pressable px-3 sm:px-3.5 py-1.5 rounded-full text-[12.5px] sm:text-[13px] ${
                     isActive
                       ? 'bg-white text-[#111111] font-medium shadow-[0_1px_2px_rgba(0,0,0,0.06)]'
-                      : 'text-[#666666] hover:text-[#111111]'
+                      : 'text-[#555555] hover:text-[#111111]'
                   }`}
                 >
                   {item.label}
@@ -126,14 +136,25 @@ function Sidebar({ activeTab, onTabChange, onOpenResume }) {
             <button
               type="button"
               onClick={handleCopyEmail}
-              className="px-2.5 sm:px-3 py-1.5 rounded-full border border-[#EAEAEA] text-[12px] sm:text-[12.5px] font-medium text-[#555555] hover:text-[#111111] hover:border-[#CCCCCC] transition-colors"
+              className="pressable inline-grid place-items-center px-2.5 sm:px-3 py-1.5 rounded-full border border-[#EAEAEA] text-[12px] sm:text-[12.5px] font-medium text-[#555555] hover:text-[#111111] hover:border-[#CCCCCC]"
             >
-              {copied ? 'Copied ✓' : 'Email'}
+              <span className={`col-start-1 row-start-1 transition-opacity duration-150 ${copied ? 'opacity-0' : 'opacity-100'}`}>
+                Email
+              </span>
+              <span
+                aria-hidden={!copied}
+                className={`col-start-1 row-start-1 inline-flex items-center gap-1 text-emerald-700 transition-opacity duration-150 ${
+                  copied ? 'opacity-100' : 'opacity-0 pointer-events-none'
+                }`}
+              >
+                <HiCheck size={12} aria-hidden="true" />
+                Copied
+              </span>
             </button>
             <button
               type="button"
               onClick={onOpenResume}
-              className="px-3 sm:px-3.5 py-1.5 rounded-full bg-[#222222] text-white text-[12px] sm:text-[12.5px] font-medium hover:bg-black transition-colors"
+              className="pressable px-3 sm:px-3.5 py-1.5 rounded-full bg-[#222222] text-white text-[12px] sm:text-[12.5px] font-medium hover:bg-black"
             >
               Resume
             </button>

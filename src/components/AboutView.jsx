@@ -4,6 +4,8 @@ import { HiCheckCircle, HiArrowUpRight, HiCheck } from 'react-icons/hi2'
 import { profile } from '../data/projects'
 import { skillCategories, tools } from '../data/skills'
 
+const EASE_OUT = [0.23, 1, 0.32, 1]
+
 function AboutView({ onOpenResume }) {
   const [copied, setCopied] = useState(false)
 
@@ -19,17 +21,20 @@ function AboutView({ onOpenResume }) {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 12 }}
+      initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.35 }}
+      transition={{ duration: 0.25, ease: EASE_OUT }}
       className="space-y-6"
     >
+      <span className="sr-only" role="status" aria-live="polite">
+        {copied ? `Copied ${profile.email} to clipboard` : ''}
+      </span>
       {/* Top 2-column Bento row: Bio + Portrait & Quick Facts */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Story Card */}
         <section className="bg-white border border-[#EAEAEA] rounded-[22px] p-7 sm:p-9 flex flex-col justify-between">
           <div>
-            <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#8C8C8C] block mb-2">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#666666] block mb-2">
               About Me
             </span>
             <h1 className="text-[26px] sm:text-[30px] font-semibold tracking-[-0.025em] leading-[1.2] text-[#111111] mb-5">
@@ -64,23 +69,27 @@ function AboutView({ onOpenResume }) {
             <button
               type="button"
               onClick={onOpenResume}
-              className="px-6 py-2.5 rounded-full bg-[#222222] hover:bg-black text-white text-[14px] font-medium transition-colors"
+              className="pressable px-6 py-2.5 rounded-full bg-[#222222] hover:bg-black text-white text-[14px] font-medium"
             >
               View Resume
             </button>
             <button
               type="button"
               onClick={handleCopy}
-              className="px-5 py-2.5 rounded-full border border-[#EAEAEA] hover:border-[#111111] text-[#111111] text-[14px] font-medium transition-colors inline-flex items-center gap-1.5"
+              className="pressable inline-grid place-items-center px-5 py-2.5 rounded-full border border-[#EAEAEA] hover:border-[#111111] text-[#111111] text-[14px] font-medium"
             >
-              {copied ? (
-                <>
-                  <HiCheck size={15} className="text-emerald-600" />
-                  Email Copied
-                </>
-              ) : (
-                'Copy Email'
-              )}
+              <span className={`col-start-1 row-start-1 transition-opacity duration-150 ${copied ? 'opacity-0' : 'opacity-100'}`}>
+                Copy Email
+              </span>
+              <span
+                aria-hidden={!copied}
+                className={`col-start-1 row-start-1 inline-flex items-center gap-1.5 text-emerald-700 transition-opacity duration-150 ${
+                  copied ? 'opacity-100' : 'opacity-0 pointer-events-none'
+                }`}
+              >
+                <HiCheck size={15} aria-hidden="true" />
+                Copied
+              </span>
             </button>
           </div>
         </section>
@@ -123,7 +132,7 @@ function AboutView({ onOpenResume }) {
       {/* Disciplines & Toolbox Bento Row */}
       <section className="bg-white border border-[#EAEAEA] rounded-[22px] p-7 sm:p-8 space-y-6">
         <div>
-          <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#8C8C8C] block mb-1.5">
+          <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#666666] block mb-1.5">
             Discipline
           </span>
           <h2 className="text-[20px] font-semibold tracking-[-0.02em] text-[#111111]">
@@ -153,7 +162,7 @@ function AboutView({ onOpenResume }) {
         </div>
 
         <div className="pt-2 border-t border-[#EAEAEA]">
-          <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#8C8C8C] block mb-3">
+          <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#666666] block mb-3">
             Tools &amp; Stack
           </span>
           <div className="flex flex-wrap gap-2">
@@ -171,7 +180,7 @@ function AboutView({ onOpenResume }) {
 
       {/* Interests & Beyond Work Bento Row */}
       <section className="bg-white border border-[#EAEAEA] rounded-[22px] p-7 sm:p-8">
-        <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#8C8C8C] block mb-1.5">
+        <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#666666] block mb-1.5">
           Beyond Work
         </span>
         <h2 className="text-[20px] font-semibold tracking-[-0.02em] text-[#111111] mb-5">
@@ -212,7 +221,7 @@ function AboutView({ onOpenResume }) {
               href={link.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 px-4 py-2 rounded-full bg-white/10 hover:bg-white hover:text-[#111111] text-[13.5px] font-medium transition-colors"
+              className="pressable inline-flex items-center gap-1 px-4 py-2 rounded-full bg-white/10 hover:bg-white hover:text-[#111111] text-[13.5px] font-medium"
             >
               {link.label}
               <HiArrowUpRight size={14} />

@@ -2,25 +2,78 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --surface-canvas: #FFFFFF;
+  --surface-rail: #F7F7F7;
+  --surface-stage: #F5F7F9;
+  --ink-primary: #111111;
+  --ink-secondary: #555555;
+  --ink-muted: #666666;
+  --line-subtle: #EAEAEA;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --duration-press: 160ms;
+  --duration-ui: 200ms;
+  --duration-modal: 250ms;
+}
+
 @layer base {
   *, *::before, *::after {
     box-sizing: border-box;
   }
 
   html {
-    background-color: #FFFFFF;
-    color: #111111;
+    background-color: var(--surface-canvas);
+    color: var(--ink-primary);
     scroll-behavior: smooth;
     overflow-x: clip;
+    scrollbar-gutter: stable;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    background-color: #FFFFFF;
-    color: #111111;
+    background-color: var(--surface-canvas);
+    color: var(--ink-primary);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: clip;
+  }
+
+  h1, h2 {
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: var(--ink-primary);
+    color: var(--surface-canvas);
+  }
+
+  button, a, [role="button"] {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button, [role="button"] {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+}
+
+@layer components {
+  .pressable {
+    transition:
+      transform var(--duration-press) var(--ease-out),
+      background-color var(--duration-press) ease,
+      color var(--duration-press) ease,
+      border-color var(--duration-press) ease;
+  }
+
+  .pressable:active {
+    transform: scale(0.97);
   }
 }
 
@@ -51,6 +104,18 @@
   .no-scrollbar {
     -ms-overflow-style: none;
     scrollbar-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 

@@ -1,28 +1,20 @@
-import React, { useEffect, useRef } from 'react'
+import React, { useRef } from 'react'
 import { motion } from 'framer-motion'
 import { HiXMark } from 'react-icons/hi2'
+import { useModalFocusTrap } from '../hooks/useModalFocusTrap'
 import PluritonguesCaseStudy from './PluritonguesCaseStudy'
 import EngagementBar from './EngagementBar'
 import { useCaseStudyMetrics } from '../utils/caseStudyMeta'
 
+const EASE_OUT = [0.23, 1, 0.32, 1]
+
 function CaseStudyModal({ project, onClose }) {
+  const dialogRef = useRef(null)
   const scrollRef = useRef(null)
+  const titleId = `case-study-title-${project.id}`
   const { readMinutes, views, likes, liked, toggleLike } = useCaseStudyMetrics(project)
 
-  useEffect(() => {
-    document.body.style.overflow = 'hidden'
-    return () => {
-      document.body.style.overflow = ''
-    }
-  }, [])
-
-  useEffect(() => {
-    const handleKey = e => {
-      if (e.key === 'Escape') onClose()
-    }
-    window.addEventListener('keydown', handleKey)
-    return () => window.removeEventListener('keydown', handleKey)
-  }, [onClose])
+  useModalFocusTrap(dialogRef, onClose)
 
   const isPluritongues = project.slug === 'pluritongues'
 
@@ -30,41 +22,44 @@ function CaseStudyModal({ project, onClose }) {
     <motion.div
       key="case-study-backdrop"
       initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.22 }}
+      animate={{ opacity: 1, transition: { duration: 0.22, ease: EASE_OUT } }}
+      exit={{ opacity: 0, transition: { duration: 0.16, ease: EASE_OUT } }}
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-0 sm:p-2 lg:p-3"
       onClick={onClose}
     >
       <motion.div
+        ref={dialogRef}
+        tabIndex={-1}
         role="dialog"
         aria-modal="true"
-        aria-label={`${project.name} case study`}
-        initial={{ opacity: 0, y: 28, scale: 0.985 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        exit={{ opacity: 0, y: 20, scale: 0.985 }}
-        transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+        aria-labelledby={titleId}
+        initial={{ opacity: 0, scale: 0.96, y: 12 }}
+        animate={{ opacity: 1, scale: 1, y: 0, transition: { duration: 0.25, ease: EASE_OUT } }}
+        exit={{ opacity: 0, scale: 0.97, y: 8, transition: { duration: 0.18, ease: EASE_OUT } }}
         onClick={e => e.stopPropagation()}
-        className="relative w-full sm:w-[96vw] max-w-[1520px] h-full sm:h-[96vh] bg-white sm:rounded-[20px] overflow-hidden flex flex-col shadow-2xl border border-[#EAEAEA]"
+        className="relative w-full sm:w-[96vw] max-w-[1520px] h-[100dvh] sm:h-[96dvh] bg-white sm:rounded-[20px] overflow-hidden flex flex-col shadow-2xl border border-[#EAEAEA] focus:outline-none"
       >
         {/* Sticky top header */}
-        <div className="flex items-center justify-between gap-4 px-5 sm:px-8 py-4 bg-white/95 backdrop-blur-md border-b border-[#EAEAEA] shrink-0">
+        <div className="flex items-center justify-between gap-4 px-5 sm:px-8 pb-4 pt-[max(1rem,env(safe-area-inset-top))] bg-white border-b border-[#EAEAEA] shrink-0">
           <div className="flex items-center gap-3 min-w-0">
             {project.logo ? (
               <img
                 src={import.meta.env.BASE_URL + project.logo}
                 alt={`${project.name} logo`}
+                width={42}
+                height={42}
                 className="w-[42px] h-[42px] rounded-[12px] object-cover shrink-0 ring-1 ring-black/[0.08]"
               />
             ) : (
               <span
+                aria-hidden="true"
                 className="w-3 h-3 rounded-full shrink-0"
                 style={{ backgroundColor: project.cardBg }}
               />
             )}
             <div className="min-w-0">
-              <h2 className="text-[16px] font-semibold leading-[1.3] text-[#111111] truncate">{project.name}</h2>
-              <p className="text-[13px] leading-[1.35] text-[#6E6E6E] truncate">{project.tagline}</p>
+              <h2 id={titleId} className="text-[16px] font-semibold leading-[1.3] text-[#111111] truncate">{project.name}</h2>
+              <p className="text-[13px] leading-[1.35] text-[#666666] truncate">{project.tagline}</p>
             </div>
           </div>
 
@@ -82,9 +77,9 @@ function CaseStudyModal({ project, onClose }) {
               type="button"
               onClick={onClose}
               aria-label="Close case study"
-              className="w-9 h-9 rounded-full border border-[#EAEAEA] hover:border-[#111111] text-[#666666] hover:text-[#111111] flex items-center justify-center transition-colors shrink-0"
+              className="pressable w-9 h-9 rounded-full border border-[#EAEAEA] hover:border-[#111111] text-[#555555] hover:text-[#111111] flex items-center justify-center shrink-0"
             >
-              <HiXMark size={18} />
+              <HiXMark size={18} aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -92,7 +87,7 @@ function CaseStudyModal({ project, onClose }) {
         {/* Scrollable body */}
         <div
           ref={scrollRef}
-          className={`overflow-y-auto flex-1 px-5 sm:px-8 lg:px-12 xl:px-16 ${isPluritongues ? 'pb-10' : 'py-6 sm:py-9'}`}
+          className={`overflow-y-auto overscroll-contain flex-1 px-5 sm:px-8 lg:px-12 xl:px-16 pb-[max(2.5rem,env(safe-area-inset-bottom))] ${isPluritongues ? '' : 'pt-6 sm:pt-9'}`}
         >
           {/* Mobile engagement bar */}
           <EngagementBar
@@ -141,7 +136,7 @@ function CaseStudyModal({ project, onClose }) {
                     </p>
                   </div>
                 </div>
-                <p className="text-[15px] sm:text-[16.5px] text-white/80 max-w-3xl leading-relaxed mb-6">
+                <p className="text-[15px] sm:text-[16.5px] text-white/[0.88] max-w-3xl leading-relaxed mb-6">
                   {project.description}
                 </p>
 
