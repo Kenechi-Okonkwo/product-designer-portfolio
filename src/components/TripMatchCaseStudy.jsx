@@ -327,12 +327,12 @@ function TripMatchCaseStudy() {
               Full screen wall in motion
             </h2>
             <p className="text-[14.5px] sm:text-[15px] leading-[1.6] text-[#555555]">
-              All 16 showcase screens arranged on a tilted canvas. Hover the wall to pause the glide and inspect details.
+              All 16 showcase screens arranged on a tilted, continuously gliding canvas.
             </p>
           </div>
         </div>
 
-        <div className="relative rounded-[26px] bg-[#0B1222] overflow-hidden py-14 sm:py-20 group">
+        <div className="relative rounded-[26px] bg-[#0B1222] overflow-hidden py-14 sm:py-20">
           {/* Top and bottom vignette fades */}
           <div
             aria-hidden="true"
@@ -346,7 +346,7 @@ function TripMatchCaseStudy() {
           {/* Skewed multi-row track */}
           <div className="space-y-7 -skew-y-3 rotate-[-1deg] scale-[1.06]">
             {/* Row 1 gliding left */}
-            <div className="tm-marquee-left flex w-max gap-5 sm:gap-7 group-hover:[animation-play-state:paused]">
+            <div className="tm-marquee-left flex w-max gap-5 sm:gap-7">
               {[...tmWallTopRow, ...tmWallTopRow].map((screen, idx) => (
                 <div key={`top-${idx}`} className="w-[148px] sm:w-[178px] shrink-0">
                   <RealisticIPhone
@@ -359,7 +359,7 @@ function TripMatchCaseStudy() {
             </div>
 
             {/* Row 2 gliding right */}
-            <div className="tm-marquee-right flex w-max gap-5 sm:gap-7 group-hover:[animation-play-state:paused]">
+            <div className="tm-marquee-right flex w-max gap-5 sm:gap-7">
               {[...tmWallBottomRow, ...tmWallBottomRow].map((screen, idx) => (
                 <div key={`bot-${idx}`} className="w-[148px] sm:w-[178px] shrink-0">
                   <RealisticIPhone

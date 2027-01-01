@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { HiChevronLeft, HiChevronRight } from 'react-icons/hi2'
+import ComponentLibraryShowcase from './pluritongues/ComponentLibraryShowcase'
 
 const base = import.meta.env.BASE_URL
 const ptImg = filename => `${base}assets/img/PT/${encodeURI(filename)}`
@@ -823,7 +824,7 @@ function PluritonguesCaseStudy({ scrollContainerRef }) {
           <div className="rounded-[24px] bg-white border border-[#EAEAEA] p-6 sm:p-8 space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="max-w-[580px]">
-                <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#127FBE] block mb-1.5">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#0E6BA8] block mb-1.5">
                   Visual &amp; Component System
                 </span>
                 <h3 className="text-[20px] font-semibold tracking-[-0.02em] text-[#111111] mb-1.5">
@@ -836,6 +837,8 @@ function PluritonguesCaseStudy({ scrollContainerRef }) {
               <img
                 src={ptImg('pt logo.png')}
                 alt="Pluritongues brand mark"
+                width={64}
+                height={64}
                 className="w-16 h-16 rounded-[16px] shadow-sm shrink-0"
               />
             </div>
@@ -850,15 +853,17 @@ function PluritonguesCaseStudy({ scrollContainerRef }) {
                     style={{ backgroundColor: swatch.hex }}
                     className={`h-20 p-3 flex items-end ${swatch.darkText ? 'text-[#111111]' : 'text-white'}`}
                   >
-                    <span className="text-[12px] font-semibold tracking-wide">{swatch.hex}</span>
+                    <span className="text-[12px] font-semibold tracking-wide tabular-nums">{swatch.hex}</span>
                   </div>
                   <div className="p-3 bg-white">
                     <div className="text-[13px] font-semibold text-[#111111]">{swatch.name}</div>
-                    <div className="text-[11.5px] text-[#666666] mt-0.5 leading-snug">{swatch.role}</div>
+                    <div className="text-[11.5px] text-[#555555] mt-0.5 leading-snug">{swatch.role}</div>
                   </div>
                 </div>
               ))}
             </div>
+
+            <ComponentLibraryShowcase />
           </div>
         </section>
 

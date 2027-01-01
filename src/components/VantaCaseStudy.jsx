@@ -8,6 +8,7 @@ import {
 } from '../data/vantaCaseStudy'
 import VantaPhoneFrame from './vanta/VantaPhoneFrame'
 import VantaModuleWorkbench from './vanta/VantaModuleWorkbench'
+import VantaComponentShowcase from './vanta/VantaComponentShowcase'
 
 function VantaCaseStudy() {
   return (
@@ -178,6 +179,9 @@ function VantaCaseStudy() {
           </div>
         </div>
       </section>
+
+      {/* Visual & Component System Library */}
+      <VantaComponentShowcase />
 
       {/* Closing Takeaway */}
       <section className="rounded-[22px] bg-[#EFF3EC] border border-[#D8E2D2] p-7 sm:p-10 lg:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-6">

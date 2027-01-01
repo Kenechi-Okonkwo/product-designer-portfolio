@@ -2,6 +2,7 @@ import React from 'react'
 import PulitoPhoneFrame from './pulito/PulitoPhoneFrame'
 import OrderLifecycleBridge from './pulito/OrderLifecycleBridge'
 import PulitoAppShowcase from './pulito/PulitoAppShowcase'
+import PulitoComponentShowcase from './pulito/PulitoComponentShowcase'
 import {
   pulitoAsset,
   pulitoMeta,
@@ -171,6 +172,8 @@ function PulitoCaseStudy() {
             </tbody>
           </table>
         </div>
+
+        <PulitoComponentShowcase />
       </section>
 
       {/* Shipped Closing Band */}
