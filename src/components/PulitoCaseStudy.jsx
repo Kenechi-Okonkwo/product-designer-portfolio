@@ -39,7 +39,7 @@ function PulitoCaseStudy() {
             </h1>
 
             <p className="text-[15.5px] sm:text-[16.5px] leading-[1.65] text-[#444444] max-w-[54ch]">
-              Finding a reliable laundry shouldn&apos;t require guesswork or chasing updates on WhatsApp. I designed both sides of Pulito — the Customer app for effortless pickup and clear pricing, and the Vendor app for order triage, fulfillment, and payouts.
+              Finding a reliable laundry shouldn&apos;t require guesswork or chasing updates on WhatsApp. I designed both sides of Pulito: the Customer app for fast pickup and clear pricing, and the Vendor app for order triage, fulfillment, and payouts.
             </p>
 
             {/* Clean metadata bar */}
@@ -125,7 +125,7 @@ function PulitoCaseStudy() {
       {/* Interactive Dual-App Perspective Switcher */}
       <PulitoAppShowcase />
 
-      {/* One Brand, Two Densities — Design Comparison Table */}
+      {/* One Brand, Two Densities: Design Comparison Table */}
       <section aria-labelledby="pulito-system-heading" className="space-y-6">
         <div className="max-w-[62ch]">
           <h2
@@ -135,7 +135,7 @@ function PulitoCaseStudy() {
             One brand language, tuned for two workflows
           </h2>
           <p className="text-[15px] leading-[1.6] text-[#555555]">
-            Both apps share the same visual tokens so riders, operators, and customers immediately trust the product — while layout density adapts to each side&apos;s daily pace.
+            Both apps share the same visual tokens so riders, operators, and customers recognize the product right away, while layout density adapts to each side&apos;s daily pace.
           </p>
         </div>
 

@@ -1,7 +1,7 @@
-// skills.js — data source for the Skills section
+// skills.js: data source for the Skills section
 // Each category groups related skills so they render in organised columns
 
-// React Icons imports — these string values map to icon component names used in Skills.jsx
+// React Icons imports mapped by icon name in Skills.jsx
 // The actual icon components are imported directly in Skills.jsx
 
 export const skillCategories = [

@@ -1,4 +1,4 @@
-// pulitoCaseStudy.js — verified screen selections, copy, and links for the Pulito dual-app case study
+// pulitoCaseStudy.js: verified screen selections, copy, and links for the Pulito dual-app case study
 
 const base = import.meta.env.BASE_URL
 export const pulitoAsset = relativePath =>
@@ -63,7 +63,7 @@ export const consumerGroups = [
       {
         src: pulitoAsset('Consumer/Order Summary.png'),
         label: 'Transparent Checkout',
-        caption: 'Full breakdown — subtotal, pickup & delivery fee, VAT, and care notes — before payment.',
+        caption: 'Full breakdown showing subtotal, pickup and delivery fee, VAT, and care notes before payment.',
         mode: 'scrollable',
       },
     ],
@@ -102,7 +102,7 @@ export const vendorGroups = [
     id: 'triage',
     title: 'Incoming Queue & Fast Triage',
     summary:
-      'Laundry owners act on time-sensitive requests immediately — reviewing item counts, due dates, and payout totals before accepting.',
+      'Laundry owners act on time-sensitive requests fast, reviewing item counts, due dates, and payout totals before accepting.',
     screens: [
       {
         src: pulitoAsset('Vendor/New Order.png'),
@@ -286,7 +286,7 @@ export const orderLifecycle = [
     label: 'Ready',
     owner: 'Vendor',
     customerSees: 'Garments are cleaned, packed, and waiting for rider dispatch back to the doorstep.',
-    vendorSees: 'Owner taps Order Ready — completing shop work and alerting logistics.',
+    vendorSees: 'Owner taps Order Ready to finish shop work and alert logistics.',
   },
   {
     id: 'out-delivery',

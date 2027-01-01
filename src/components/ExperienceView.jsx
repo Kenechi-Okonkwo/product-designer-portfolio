@@ -62,7 +62,7 @@ function ExperienceItem({ item, defaultOpen }) {
             <ul className="pb-6 pl-5 sm:pl-6 space-y-2.5">
               {item.bullets.map(bullet => (
                 <li key={bullet} className="flex items-start gap-2.5 text-[14px] leading-relaxed text-[#555555]">
-                  <span className="text-[#BBBBBB] mt-0.5 shrink-0">—</span>
+                  <span className="text-[#BBBBBB] mt-0.5 shrink-0">•</span>
                   <span>{bullet}</span>
                 </li>
               ))}

@@ -16,7 +16,7 @@ const chapters = [
 
 const metadata = [
   { label: 'Role', value: 'Product Designer (End-to-End)' },
-  { label: 'Timeline', value: 'Aug 2023 — Present' },
+  { label: 'Timeline', value: 'Aug 2023 - Present' },
   { label: 'Platform', value: 'iOS & Android' },
   { label: 'Scope', value: 'UX Strategy, Mobile UI, Design System' },
 ]
@@ -27,7 +27,7 @@ const competitorBuckets = [
     title: 'Global Generalists',
     players: ['Duolingo', 'Mondly', 'Babbel'],
     strength: 'Massive global reach and polished gamified habit loops.',
-    gap: 'Architected around European grammar. Fails tonal structure where the same word at a different pitch changes meaning — treating Igbo like "Spanish with different words."',
+    gap: 'Built around European grammar. Fails tonal structure where the same word at a different pitch changes meaning, treating Igbo like "Spanish with different words."',
   },
   {
     tier: 'Bucket 02',
@@ -50,7 +50,7 @@ const pillars = [
     num: '01',
     title: 'Multi-Sensory Learning',
     summary: 'Stories & tone over flashcards',
-    body: 'Audio, video, and imagery woven directly into interactive activities and stories so learners absorb language the way it is lived — spoken with rhythm and grounded in context.',
+    body: 'Audio, video, and imagery woven into interactive activities and stories so learners absorb language as people speak it, with rhythm and context.',
   },
   {
     num: '02',
@@ -265,7 +265,7 @@ function PluritonguesCaseStudy({ scrollContainerRef }) {
               </h1>
 
               <p className="text-[15.5px] sm:text-[17px] leading-[1.6] text-white/85 max-w-[600px] mx-auto">
-                Designing a mobile-first platform that unites multi-sensory practice, community partners, and native tutors — built from Enugu for learners on the continent and across the diaspora.
+                A mobile-first platform uniting multi-sensory practice, community partners, and native tutors, built from Enugu for learners on the continent and across the diaspora.
               </p>
             </div>
 
@@ -304,7 +304,7 @@ function PluritonguesCaseStudy({ scrollContainerRef }) {
                 TL;DR
               </span>
               <p className="text-[15.5px] leading-[1.7] text-[#333333]">
-                Most mainstream language apps bolt African languages onto European flashcard templates — missing tonal pitch, cultural context, and real human conversation. As Product Designer at Pluritongues, I owned the end-to-end mobile UX across <strong className="font-semibold text-[#111111]">interactive learning, tutor discovery, multi-session booking, and direct messaging</strong>, pairing a scalable multi-dialect design system with measurable gains in retention and engagement.
+                Most mainstream language apps bolt African languages onto European flashcard templates, missing tonal pitch, cultural context, and real conversation. As Product Designer at Pluritongues, I owned the end-to-end mobile UX across <strong className="font-semibold text-[#111111]">interactive learning, tutor discovery, multi-session booking, and direct messaging</strong>, pairing a scalable multi-dialect design system with measurable gains in retention and engagement.
               </p>
             </div>
 
@@ -344,7 +344,7 @@ function PluritonguesCaseStudy({ scrollContainerRef }) {
           <SectionHeading
             tag="01 · Context & Problem"
             title="Speaker count alone doesn't guarantee a language survives"
-            lead="As the product designer on Pluritongues, I approached this project with a simple belief: language ability isn't fixed by age or background — it's learnable, given the right approach. Rather than treating African language learning as a checklist of vocabulary drills, the product needed to lower the barrier to entry and make languages feel lived rather than abstracted."
+            lead="As the product designer on Pluritongues, I approached this project with a clear belief: language ability is learnable at any age with the right approach. Rather than treating African language learning as a checklist of vocabulary drills, the product lowers the barrier to starting and makes each language feel lived."
           />
 
           {/* Pull-Quote Box (Amy La pattern) */}
@@ -364,7 +364,7 @@ function PluritonguesCaseStudy({ scrollContainerRef }) {
                 Everyday erosion hidden behind big numbers
               </h3>
               <p className="text-[14.5px] leading-[1.7] text-[#555555]">
-                Africa holds roughly a third of the world&apos;s languages, yet UNESCO classifies nearly 428 as endangered. Colonial-era policy, urban migration, and shifting generational priorities are eroding even widely-spoken languages — including <strong className="font-medium text-[#111111]">Igbo</strong>, my own mother tongue, spoken by tens of millions.
+                Africa holds roughly a third of the world&apos;s languages, yet UNESCO classifies nearly 428 as endangered. Colonial-era policy, urban migration, and shifting generational priorities continue to erode even widely spoken languages, including <strong className="font-medium text-[#111111]">Igbo</strong>, my mother tongue, spoken by tens of millions.
               </p>
             </div>
 
@@ -376,7 +376,7 @@ function PluritonguesCaseStudy({ scrollContainerRef }) {
                 Distance without a structured path back
               </h3>
               <p className="text-[14.5px] leading-[1.7] text-[#555555]">
-                Children of immigrants often understand a heritage language passively by the second generation, with no structured, engaging path to fluency — only academic disconnection or unsustainable phone calls home. Designing from Enugu for a global audience meant building a genuine entry point locally and a reconnection bridge abroad.
+                Children of immigrants often understand a heritage language passively by the second generation, with no structured path to fluency outside academic courses or infrequent phone calls home. Designing from Enugu for a global audience meant building a clear entry point locally and a reconnection bridge abroad.
               </p>
             </div>
           </div>
@@ -401,7 +401,7 @@ function PluritonguesCaseStudy({ scrollContainerRef }) {
           <SectionHeading
             tag="02 · Competitive Landscape"
             title="Honest benchmarking revealed where existing apps stall"
-            lead="African language learning isn't an empty market — there are real, well-loved players. Rather than pretending we were inventing a category, I mapped competitors into three buckets to pinpoint where a genuinely defensible UX wedge exists."
+            lead="African language learning already has established, well-loved apps. I mapped competitors into three buckets to find where a real UX advantage exists."
           />
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -448,7 +448,7 @@ function PluritonguesCaseStudy({ scrollContainerRef }) {
               Strategic Takeaway · Pluritongues&apos; Defensible Wedge
             </span>
             <p className="text-[15.5px] leading-[1.72] text-[#1A3548]">
-              NKENNE already proves demand for community plus tutors. That meant our differentiation couldn&apos;t simply be &ldquo;we also have a community.&rdquo; <strong className="font-semibold text-[#0B3B5C]">Community and tutors are table stakes now — the quality and texture of the experience is the fight.</strong> Pluritongues wins by pairing frictionless tutor booking and direct conversation with multi-sensory, narrative-driven learning tailored to tonal pitch and cultural specificity instead of a flattened pan-African template.
+              NKENNE already proves demand for community plus tutors. Differentiation had to go beyond &ldquo;we also have a community.&rdquo; <strong className="font-semibold text-[#0B3B5C]">Community and tutors are baseline expectations now. The quality of the learning experience decides who stays.</strong> Pluritongues pairs frictionless tutor booking and direct conversation with multi-sensory, story-driven lessons tuned to tonal pitch and cultural detail.
             </p>
           </div>
         </section>
@@ -458,7 +458,7 @@ function PluritonguesCaseStudy({ scrollContainerRef }) {
           <SectionHeading
             tag="03 · Design Goals & Product Pillars"
             title="Every screen had to pass one test: does this make someone want to come back tomorrow?"
-            lead="These three pillars didn't come from an abstract brief — they came from watching learners (myself included) abandon apps the moment language study starts feeling like homework."
+            lead="These three pillars grew out of watching learners (myself included) drop apps the moment language study starts feeling like homework."
           />
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -476,12 +476,12 @@ function PluritonguesCaseStudy({ scrollContainerRef }) {
           </div>
         </section>
 
-        {/* ─── 04 THE PRODUCT — END-TO-END MOBILE WALKTHROUGH ───────────────── */}
+        {/* ─── 04 THE PRODUCT: END-TO-END MOBILE WALKTHROUGH ───────────────── */}
         <section id="pt-product" className="space-y-16 scroll-mt-20">
           <SectionHeading
             tag="04 · The Product Walkthrough"
             title="Turning three pillars into a calm, confident mobile experience"
-            lead="Below is how those principles translated into core flows — from daily discovery and native tutor profiles to transparent multi-session booking, messaging, and live classroom scheduling."
+            lead="These core flows turn those principles into working screens, covering daily discovery, native tutor profiles, multi-session booking, messaging, and live classroom scheduling."
           />
 
           {/* FLOW 1: HOME & DAILY DISCOVERY */}
@@ -531,7 +531,7 @@ function PluritonguesCaseStudy({ scrollContainerRef }) {
             </div>
           </div>
 
-          {/* FLOW 2: TUTOR PROFILE — INTERACTIVE 4-STEP STAGE */}
+          {/* FLOW 2: TUTOR PROFILE (INTERACTIVE 4-STEP STAGE) */}
           <div className="space-y-6">
             <div className="max-w-[700px]">
               <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#666666] block mb-1.5">
@@ -541,7 +541,7 @@ function PluritonguesCaseStudy({ scrollContainerRef }) {
                 Building cultural confidence before the very first booking
               </h3>
               <p className="text-[14.5px] leading-[1.7] text-[#555555]">
-                Choosing a heritage language tutor is personal — learners want to hear pronunciation, understand background, and verify availability before committing. The profile layers video introduction, native language tags, package details, live availability windows, and student reviews while keeping <strong className="font-medium text-[#111111]">Message</strong> and <strong className="font-medium text-[#111111]">Book A Lesson</strong> pinned at the bottom.
+                Choosing a heritage language tutor is personal. Learners want to hear pronunciation, check background, and verify availability before committing. The profile layers video introduction, native language tags, package details, live availability windows, and student reviews while keeping <strong className="font-medium text-[#111111]">Message</strong> and <strong className="font-medium text-[#111111]">Book A Lesson</strong> pinned at the bottom.
               </p>
             </div>
 
@@ -735,7 +735,7 @@ function PluritonguesCaseStudy({ scrollContainerRef }) {
                 Lowering booking hesitation through warm, low-pressure conversation
               </h3>
               <p className="text-[14.5px] leading-[1.7] text-[#555555]">
-                First-time heritage learners often feel self-conscious about their starting level. Giving them a clear prompt to message a tutor beforehand — and letting tutors reach out proactively when schedules don&apos;t align — bridges the gap between browsing and committing to a real conversation.
+                First-time heritage learners often hesitate to book because they feel unsure about their starting level. Prompting them to message a tutor beforehand (and letting tutors reach out when schedules miss) moves learners from browsing into real conversation.
               </p>
             </div>
 
@@ -866,7 +866,7 @@ function PluritonguesCaseStudy({ scrollContainerRef }) {
         <section id="pt-impact" className="space-y-8 scroll-mt-20">
           <SectionHeading
             tag="05 · Outcomes & Reflection"
-            title="Measurable retention gains — and what designing this taught me"
+            title="Measurable retention gains and design lessons"
           />
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -909,7 +909,7 @@ function PluritonguesCaseStudy({ scrollContainerRef }) {
                 Personal stake makes design decisions sharper
               </h3>
               <p className="text-[14.5px] leading-[1.7] text-[#555555]">
-                If I&apos;m honest, Pluritongues was as much about closing a gap I feel in my own relationship with Igbo as it was a product brief. Holding every flow to the standard of cultural fluency — not just grammar drills — kept the interface intentional rather than generic.
+                Pluritongues mattered personally because of my own relationship with Igbo. Holding every flow to cultural fluency, beyond grammar drills, kept each screen intentional.
               </p>
             </div>
 
@@ -921,7 +921,7 @@ function PluritonguesCaseStudy({ scrollContainerRef }) {
                 Human connection removes the steepest barrier to starting
               </h3>
               <p className="text-[14.5px] leading-[1.7] text-[#555555]">
-                Pairing self-paced interactive stories with warm tutor intro videos, pre-booking chat, and clear scheduling gave both continent and diaspora learners confidence to show up for their next session — and keep coming back.
+                Pairing self-paced interactive stories with warm tutor intro videos, pre-booking chat, and clear scheduling gave learners on the continent and in the diaspora confidence to show up for their next session and keep coming back.
               </p>
             </div>
           </div>

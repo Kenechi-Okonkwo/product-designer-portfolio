@@ -80,7 +80,7 @@ function VantaCaseStudy() {
             Built around the friction shop owners face daily
           </h2>
           <p className="text-[15px] leading-[1.68] text-[#444444]">
-            Most small retail and wholesale businesses run on a patchwork of paper notebooks, phone calculator math, and banking alerts. It works when order volume is low — then quickly turns into missing stock, forgotten debts, and unclear margins.
+            Most small retail and wholesale businesses run on paper notebooks, phone calculator math, and banking alerts. That works at low volume, then turns into missing stock, forgotten debts, and unclear margins.
           </p>
           <p className="text-[15px] leading-[1.68] text-[#555555]">
             Vanta was designed so counter staff can move fast during rush hour while business owners still get trustworthy cash flow and inventory answers at closing time.
@@ -147,7 +147,7 @@ function VantaCaseStudy() {
             Navigation tuned for speed and focus
           </h2>
           <p className="text-[15px] leading-[1.6] text-[#555555]">
-            Four bottom tabs keep everyday work — Dashboard, Sales, Inventory, and Reports — within thumb reach, while deeper accounting tools (Expenses, Receipts, Invoices, Receivables, and Payables) stay neatly organized in the role-aware drawer.
+            Four bottom tabs keep everyday work (Dashboard, Sales, Inventory, and Reports) within thumb reach, while deeper accounting tools (Expenses, Receipts, Invoices, Receivables, and Payables) stay organized in the role-aware drawer.
           </p>
         </div>
 

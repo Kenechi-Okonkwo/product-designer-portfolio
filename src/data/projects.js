@@ -1,4 +1,4 @@
-// projects.js — central data source for all portfolio projects & Bento cards
+// projects.js: central data source for all portfolio projects and Bento cards
 
 export const projects = [
   {
@@ -13,7 +13,7 @@ export const projects = [
     cardImage: 'assets/img/PT/Home Screen One.png',
     status: 'published',
     description:
-      'Designed an end-to-end learning experience that makes African language acquisition accessible, engaging, and culturally authentic — bridging the gap between heritage and modern digital education.',
+      'End-to-end learning experience that makes African language acquisition accessible, engaging, and rooted in culture, connecting heritage with modern digital education.',
     category: 'design',
     tech: ['Product Design', 'Figma', 'User Research', 'Design Systems', 'Prototyping'],
     headline: 'We understand that language is\nthe fundamental aspect of human identity',
@@ -51,7 +51,7 @@ export const projects = [
     cardImage: 'assets/img/Pulito/Pulito.png',
     status: 'published',
     description:
-      'Pulito connects customers to trusted local laundries, manages pickup and delivery, and ensures clear pricing and timelines — for a better experience on both sides.',
+      'Pulito connects customers to trusted local laundries, handles pickup and delivery, and keeps pricing and timelines clear on both sides.',
     category: 'design',
     tech: ['Product Design', 'Figma', 'User Research', 'Prototyping'],
     image: 'assets/img/Pulito/Pulito.png',
@@ -73,7 +73,7 @@ export const projects = [
     cardImage: 'assets/img/cards/vanta-screen.png',
     status: 'published',
     description:
-      'Built a comprehensive business management application that gives SMEs real-time visibility into sales, stock levels, and revenue — designed for clarity under complex operational data.',
+      'Business management app giving SMEs clear visibility into sales, stock levels, and revenue when daily operations get busy.',
     category: 'design',
     tech: ['Product Design', 'Figma', 'UX Research', 'Prototyping'],
     image: 'assets/img/VantaBusiness/Home-1.png',
@@ -95,7 +95,7 @@ export const projects = [
     cardImage: 'assets/img/cards/tripmatch-screen.png',
     status: 'published',
     description:
-      'Designed a smart travel comparison experience that surfaces personalised flight, hotel, and itinerary options — reducing decision fatigue and making travel planning feel effortless.',
+      'Travel comparison experience surfacing personalised flight, hotel, and itinerary options to cut decision fatigue and speed up trip planning.',
     category: 'design',
     tech: ['UI/UX Design', 'Figma', 'Interaction Design', 'User Testing'],
     image: 'assets/img/TripMatch/TripMatch.jpg',
@@ -112,7 +112,7 @@ export const projects = [
     cardImage: 'assets/img/cards/evently-screen.png',
     status: 'published',
     description:
-      'Created a unified platform for event discovery, ticket purchasing, and vendor/talent hiring — simplifying the entire event lifecycle from planning to execution for both organizers and attendees.',
+      'Unified platform for event discovery, ticket sales, and vendor hiring, covering planning through execution for organizers and attendees.',
     category: 'design',
     tech: ['UI/UX Design', 'Figma', 'UX Research', 'Information Architecture'],
     image: 'assets/img/Ticketing.jpg',
@@ -129,7 +129,7 @@ export const projects = [
     cardImage: 'assets/img/Dashboard.png',
     status: 'published',
     description:
-      'A curated collection of UI components, visual explorations, and design system fragments — demonstrating versatility in visual design across diverse industries and interaction patterns.',
+      'Curated set of UI components, visual explorations, and design system studies across multiple industries and interaction patterns.',
     category: 'design',
     tech: ['UI Design', 'Figma', 'Visual Design', 'Design Systems'],
     image: 'assets/img/Dashboard.png',
@@ -161,7 +161,7 @@ export const profile = {
     '3+ years designing user-centered digital products',
     'Strong foundation in UX research, analytics, and product strategy',
     'Design Engineer bridging visual craft, frontend code, and AI-assisted workflows (Claude Code, Codex, Antigravity)',
-    'B.Sc International Relations — research-driven mindset',
+    'B.Sc International Relations, research-driven mindset',
   ],
   interests: [
     { label: 'African Culture', description: 'Languages, history, and celebrating heritage through design' },
@@ -177,7 +177,7 @@ export const experienceTimeline = [
     role: 'Product Designer',
     company: 'Pluritongues',
     location: 'Maryland, NJ',
-    period: 'Aug 2023 — Present',
+    period: 'Aug 2023 - Present',
     type: 'current',
     bullets: [
       'Spearheaded end-to-end UX/UI design of a cross-platform mobile application, owning the product experience across all core features from concept to launch.',
@@ -192,7 +192,7 @@ export const experienceTimeline = [
     role: 'Freelance UI/UX Developer',
     company: 'Safeboxx Nigeria',
     location: 'Lagos, Nigeria',
-    period: 'Mar 2022 — May 2024',
+    period: 'Mar 2022 - May 2024',
     type: 'past',
     bullets: [
       'Delivered end-to-end UI/UX design and frontend development, translating business requirements into functional, user-centred interfaces.',
@@ -204,7 +204,7 @@ export const experienceTimeline = [
     role: 'Product Designer',
     company: 'Emernplus Marketing Agency',
     location: 'Lagos, Nigeria',
-    period: 'Jul 2018 — May 2023',
+    period: 'Jul 2018 - May 2023',
     type: 'past',
     bullets: [
       'Conducted qualitative and quantitative user research to map digital behaviours, informing data-driven UX strategy.',
@@ -218,7 +218,7 @@ export const experienceTimeline = [
     role: 'Manager',
     company: 'The Boardroom Bar And Lounge',
     location: 'Lagos, Nigeria',
-    period: 'Jul 2020 — Aug 2022',
+    period: 'Jul 2020 - Aug 2022',
     type: 'past',
     bullets: [
       'Directed daily operations, staff coordination, and customer experience at a high-volume hospitality venue.',
@@ -229,7 +229,7 @@ export const experienceTimeline = [
     role: 'Teacher (NYSC)',
     company: 'Modern Ideal College',
     location: 'Emene, Enugu',
-    period: 'Nov 2018 — Sep 2019',
+    period: 'Nov 2018 - Sep 2019',
     type: 'past',
     bullets: [
       'Designed and enforced structured classroom procedures, maintaining an effective and orderly learning environment.',

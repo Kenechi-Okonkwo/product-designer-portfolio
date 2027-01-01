@@ -59,7 +59,7 @@ function Sidebar({ activeTab, onTabChange, onOpenResume }) {
           })}
         </nav>
 
-        {/* Secondary links — cleanly spaced beneath primary nav, matching reference */}
+        {/* Secondary links spaced beneath primary nav */}
         <div className="mt-10 flex flex-col gap-1">
           <a
             href={profile.links.linkedin}

@@ -42,17 +42,17 @@ function AboutView({ onOpenResume }) {
             </h1>
 
             <p className="text-[15px] leading-[1.65] text-[#555555] mb-4">
-              I&apos;m <span className="text-[#111111] font-medium">{profile.name}</span>, a Product Designer &amp;
-              Design Engineer based in Nigeria. I specialise in turning complex, ambiguous workflows into clean,
-              intuitive digital experiences — from early research and interface craft to production frontend code.
+              I&apos;m <span className="text-[#111111] font-medium">{profile.name}</span>, a Product Designer and
+              Design Engineer based in Nigeria. I turn messy workflows into clear digital products, from early user
+              research and interface design through to production frontend code.
             </p>
             <p className="text-[15px] leading-[1.65] text-[#555555] mb-6">
-              With a background in International Relations and 3+ years of hands-on product design experience, I bring a
-              research-driven, empathetic perspective to every product. I integrate AI-assisted tools like{' '}
+              With a degree in International Relations and 3+ years of product design work, I bring research habits to
+              every screen I build. I use AI tools like{' '}
               <span className="text-[#111111] font-medium">Claude Code</span>,{' '}
               <span className="text-[#111111] font-medium">Codex</span>, and{' '}
-              <span className="text-[#111111] font-medium">Antigravity</span> into my design and development workflow
-              to prototype rapidly, iterate directly in code, and ship polished interfaces.
+              <span className="text-[#111111] font-medium">Antigravity</span> to prototype faster, iterate in code, and
+              ship polished interfaces.
             </p>
 
             <ul className="space-y-2.5 mb-8">

@@ -116,7 +116,7 @@ function ResumeModal({ onClose }) {
                   <div key={item.id} className="break-inside-avoid">
                     <div className="flex flex-col sm:flex-row print:flex-row sm:items-baseline print:items-baseline justify-between gap-1 mb-1.5">
                       <h4 className="text-[15px] font-semibold text-[#111111]">
-                        {item.role} <span className="font-normal text-[#555555]">— {item.company}</span>
+                        {item.role} <span className="font-normal text-[#555555]">· {item.company}</span>
                       </h4>
                       <span className="text-[12.5px] text-[#666666] shrink-0 tabular-nums">
                         {item.period} · {item.location}

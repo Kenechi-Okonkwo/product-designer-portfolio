@@ -1,4 +1,4 @@
-// vantaCaseStudy.js — problem-focused copy, feature flows, and verified screens for Vanta Business
+// vantaCaseStudy.js: problem-focused copy, feature flows, and verified screens for Vanta Business
 
 const base = import.meta.env.BASE_URL
 export const vantaAsset = relativePath =>
@@ -15,7 +15,7 @@ export const realWorldProblems = [
   {
     problem: 'End-of-day profit guesswork',
     solution:
-      'Owners see revenue, cost of goods sold, expenses, and true net profit separated automatically — no more calculating margins on paper after closing.',
+      'Owners see revenue, cost of goods sold, expenses, and net profit separated automatically, ending late-night margin math on paper.',
   },
   {
     problem: 'Credit sales slipping through the cracks',
@@ -112,7 +112,7 @@ export const vantaModules = [
     shortDesc: 'Cash, card, bank transfer matching, and due-date trade credit.',
     tag: 'Cash Flow',
     takeaway:
-      'Real retail sales rarely happen through one payment rail. Vanta supports cash, card, transfers, and trade credit with due dates — keeping wallet activity and sales records reconciled.',
+      'Real retail sales run across multiple payment rails. Vanta handles cash, card, transfers, and trade credit with due dates while keeping wallet activity reconciled with sales.',
     screens: [
       {
         src: vantaAsset('Select Payment Method-3.png'),
@@ -146,7 +146,7 @@ export const vantaModules = [
     shortDesc: 'Plain-language revenue, COGS, expense, and payment mix breakdowns.',
     tag: 'Business Insights',
     takeaway:
-      'High daily sales do not guarantee profit. Every report breaks down top-line numbers into payment channels, cost of goods sold, and operating expenses so owners know what they actually earned.',
+      'High daily sales do not mean healthy profit. Every report splits top-line numbers into payment channels, cost of goods sold, and operating costs so owners know what they kept.',
     showPaymentMix: true,
     screens: [
       {
@@ -200,7 +200,7 @@ export const featureHighlights = [
   },
   {
     title: 'Staff stock & price audit log',
-    description: 'See exactly who edited inventory counts or updated prices and how recently it happened.',
+    description: 'Check who edited inventory counts or updated prices and when it happened.',
   },
   {
     title: 'Cash, card, transfer & trade credit',

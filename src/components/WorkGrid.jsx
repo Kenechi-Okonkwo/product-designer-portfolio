@@ -26,7 +26,7 @@ function ProjectBentoCard({ project, index, onSelect }) {
         className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/[0.06] via-transparent to-black/[0.12]"
       />
 
-      {/* Copy block — full width stacked on mobile, left side on sm+ */}
+      {/* Copy block: full width stacked on mobile, left side on sm+ */}
       <div className="relative z-10 w-full sm:w-[58%] sm:h-full p-6 pb-5 sm:py-7 sm:pl-7 sm:pr-4 xl:py-8 xl:pl-9 xl:pr-5 flex flex-col justify-center">
         {/* Category pills */}
         <div className="flex flex-wrap gap-1.5 mb-3.5">
@@ -66,7 +66,7 @@ function ProjectBentoCard({ project, index, onSelect }) {
         </div>
       </div>
 
-      {/* Device mockup — stacked cleanly below text on mobile, anchored right on sm+ */}
+      {/* Device mockup: stacked cleanly below text on mobile, anchored right on sm+ */}
       {project.mockupType === 'raw-phone' && (
         <div className="pointer-events-none select-none relative z-10 mx-auto w-[215px] max-w-[66%] -mb-28 sm:mb-0 sm:mx-0 sm:absolute sm:right-5 xl:right-6 sm:top-5 sm:w-[38%] sm:max-w-[226px] transition-transform duration-300 ease-ui-out group-hover:-translate-y-1.5">
           <img
