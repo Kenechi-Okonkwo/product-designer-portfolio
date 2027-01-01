@@ -4,16 +4,11 @@ const base = import.meta.env.BASE_URL
 export const pulitoAsset = relativePath =>
   `${base}assets/img/Pulito/${relativePath.split('/').map(encodeURIComponent).join('/')}`
 
-export const pulitoLinks = {
-  website: 'https://www.getpulito.com/',
-  vendorPlayStore: 'https://play.google.com/store/apps/details?id=com.safeboxx.pulitovendor',
-}
-
 export const pulitoMeta = [
   { label: 'Role', value: 'Product Designer (2 Apps)' },
   { label: 'Platform', value: 'iOS & Android' },
   { label: 'Market', value: 'Lagos, Nigeria' },
-  { label: 'Status', value: 'Live on App Store & Play Store' },
+  { label: 'Status', value: 'Shipped' },
 ]
 
 export const consumerHeroScreen = pulitoAsset('Consumer/Home _Dry Cleaning.png')

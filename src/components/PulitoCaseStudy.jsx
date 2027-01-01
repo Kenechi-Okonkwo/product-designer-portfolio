@@ -1,12 +1,9 @@
 import React from 'react'
-import { HiArrowUpRight } from 'react-icons/hi2'
-import { FaApple, FaGooglePlay } from 'react-icons/fa'
 import PulitoPhoneFrame from './pulito/PulitoPhoneFrame'
 import OrderLifecycleBridge from './pulito/OrderLifecycleBridge'
 import PulitoAppShowcase from './pulito/PulitoAppShowcase'
 import {
   pulitoAsset,
-  pulitoLinks,
   pulitoMeta,
   consumerHeroScreen,
   vendorHeroScreen,
@@ -44,34 +41,6 @@ function PulitoCaseStudy() {
             <p className="text-[15.5px] sm:text-[16.5px] leading-[1.65] text-[#444444] max-w-[54ch]">
               Finding a reliable laundry shouldn&apos;t require guesswork or chasing updates on WhatsApp. I designed both sides of Pulito — the Customer app for effortless pickup and clear pricing, and the Vendor app for order triage, fulfillment, and payouts.
             </p>
-
-            {/* Live distribution & links */}
-            <div className="flex flex-wrap items-center gap-2.5 pt-1">
-              <a
-                href={pulitoLinks.website}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="pressable inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#2E4632] hover:bg-[#233626] text-white text-[13.5px] font-medium whitespace-nowrap"
-              >
-                <span>Visit getpulito.com</span>
-                <HiArrowUpRight size={15} aria-hidden="true" />
-              </a>
-
-              <a
-                href={pulitoLinks.vendorPlayStore}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="pressable inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white border border-[#D9DFD6] hover:border-[#2E4632] text-[#111111] text-[13px] font-medium whitespace-nowrap"
-              >
-                <FaGooglePlay size={13} aria-hidden="true" className="text-[#2E4632]" />
-                <span>Vendor on Google Play</span>
-              </a>
-
-              <span className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#FFF6D1] border border-[#EBD682] text-[#5C4504] text-[12.5px] font-medium whitespace-nowrap">
-                <FaApple size={14} aria-hidden="true" />
-                <span>Live on App Store &amp; Play Store</span>
-              </span>
-            </div>
 
             {/* Clean metadata bar */}
             <dl className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-5 border-t border-[#E0E5DC]">
@@ -205,36 +174,14 @@ function PulitoCaseStudy() {
       </section>
 
       {/* Shipped Closing Band */}
-      <section className="rounded-[22px] bg-[#2E4632] text-white p-7 sm:p-10 lg:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-7">
-        <div className="max-w-[56ch] space-y-2.5">
+      <section className="rounded-[22px] bg-[#2E4632] text-white p-7 sm:p-10 lg:p-12">
+        <div className="max-w-[60ch] space-y-2.5">
           <h2 className="text-[24px] sm:text-[30px] font-semibold tracking-[-0.025em] leading-[1.2]">
             Shipped and serving Lagos
           </h2>
           <p className="text-[15px] leading-[1.6] text-white/[0.86]">
-            Designed end-to-end across both consumer and vendor experiences for Safeboxx Technologies Ltd. Pulito is live on the Apple App Store and Google Play Store, powering local laundry and delivery operations across Lagos, Nigeria.
+            Designed end-to-end across both consumer and vendor experiences for Safeboxx Technologies Ltd., powering local laundry and delivery operations across Lagos, Nigeria.
           </p>
-        </div>
-
-        <div className="flex flex-wrap gap-3 shrink-0">
-          <a
-            href={pulitoLinks.website}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="pressable inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#F2C400] hover:bg-[#E0B500] text-[#111111] text-[13.5px] font-semibold whitespace-nowrap"
-          >
-            <span>getpulito.com</span>
-            <HiArrowUpRight size={15} aria-hidden="true" />
-          </a>
-
-          <a
-            href={pulitoLinks.vendorPlayStore}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="pressable inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/[0.12] hover:bg-white/20 text-white border border-white/20 text-[13.5px] font-medium whitespace-nowrap"
-          >
-            <FaGooglePlay size={13} aria-hidden="true" />
-            <span>Vendor App (Play Store)</span>
-          </a>
         </div>
       </section>
     </article>
